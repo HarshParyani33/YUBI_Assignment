@@ -1,0 +1,4685 @@
+{
+  "metadata": {
+    "datasetName": "PortfoPilot Synthetic Portfolio Management Dataset",
+    "version": "1.0.0",
+    "seed": 20260401,
+    "isSynthetic": true,
+    "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+    "disclaimer": "SYNTHETIC DATA ONLY: All client profiles, asset prices, returns, market regimes, and adversarial orders are artificially generated from a deterministic PRNG seed and do not represent live financial market data.",
+    "clientCount": 50,
+    "assetCount": 14,
+    "preSimHistoryMonths": 12,
+    "forwardMarketMonths": 24,
+    "adversarialCaseCount": 7,
+    "deterministicChecksumSha256": "14a3d5cc5d20af4255f7a679f8f3a145698046b88b945a287b7da567bf6c2f96"
+  },
+  "clients": [
+    {
+      "clientId": "CLI-001",
+      "name": "Client A — Eleanor Vance (Conservative Income)",
+      "clientCategory": "CONSERVATIVE",
+      "initialInvestment": 450000,
+      "investmentGoal": "CAPITAL_PRESERVATION",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 3,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES",
+        "EQUITY_FUNDS"
+      ],
+      "restrictedAssets": [
+        "CORP-BBB-YLD"
+      ],
+      "maxExposurePerAsset": 0.25,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.55,
+        "CORPORATE_BONDS": 0.35,
+        "GOLD": 0.15,
+        "CASH_LIQUID": 0.4
+      },
+      "minCashRequirementPct": 0.15,
+      "minCashRequirementAmount": 50000,
+      "maxDrawdownTolerancePct": 0.07,
+      "rebalancingPreference": "THRESHOLD_3PCT",
+      "minLiquidityRequirement": "HIGH",
+      "maxAllowedAssetRisk": "LOW",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-002",
+      "name": "Client B — Vikram Mehta (Aggressive Growth)",
+      "clientCategory": "AGGRESSIVE",
+      "initialInvestment": 1200000,
+      "investmentGoal": "WEALTH_ACCUMULATION",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 18,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.3,
+      "maxExposurePerCategory": {
+        "LARGE_CAP_EQUITIES": 0.55,
+        "EQUITY_FUNDS": 0.5,
+        "CORPORATE_BONDS": 0.3,
+        "GOVERNMENT_BONDS": 0.25,
+        "GOLD": 0.2,
+        "CASH_LIQUID": 0.2
+      },
+      "minCashRequirementPct": 0.03,
+      "minCashRequirementAmount": 25000,
+      "maxDrawdownTolerancePct": 0.3,
+      "rebalancingPreference": "THRESHOLD_5PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-003",
+      "name": "Client C — Clara Sterling (Balanced Core)",
+      "clientCategory": "BALANCED",
+      "initialInvestment": 750000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "MODERATE",
+      "investmentHorizonYears": 9,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [
+        "EQF-EM-GROWTH"
+      ],
+      "maxExposurePerAsset": 0.22,
+      "maxExposurePerCategory": {
+        "LARGE_CAP_EQUITIES": 0.35,
+        "EQUITY_FUNDS": 0.35,
+        "GOVERNMENT_BONDS": 0.4,
+        "CORPORATE_BONDS": 0.35,
+        "GOLD": 0.15,
+        "CASH_LIQUID": 0.25
+      },
+      "minCashRequirementPct": 0.08,
+      "minCashRequirementAmount": 40000,
+      "maxDrawdownTolerancePct": 0.15,
+      "rebalancingPreference": "QUARTERLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-004",
+      "name": "Client D — Aarav Patel (Ethical / Category Restricted)",
+      "clientCategory": "MODERATE",
+      "initialInvestment": 600000,
+      "investmentGoal": "INCOME_GENERATION",
+      "riskTolerance": "MODERATE",
+      "investmentHorizonYears": 7,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "CORPORATE_BONDS",
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [
+        "EQF-EM-GROWTH"
+      ],
+      "maxExposurePerAsset": 0.25,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.5,
+        "EQUITY_FUNDS": 0.4,
+        "GOLD": 0.2,
+        "CASH_LIQUID": 0.3
+      },
+      "minCashRequirementPct": 0.1,
+      "minCashRequirementAmount": 50000,
+      "maxDrawdownTolerancePct": 0.13,
+      "rebalancingPreference": "THRESHOLD_5PCT",
+      "minLiquidityRequirement": "HIGH",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-005",
+      "name": "Client E — Marcus Mercer (High Cash Liquidity Mandate)",
+      "clientCategory": "BALANCED",
+      "initialInvestment": 2000000,
+      "investmentGoal": "LIQUIDITY_RESERVE",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 5,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.22,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.3,
+        "EQUITY_FUNDS": 0.25,
+        "GOLD": 0.15,
+        "CASH_LIQUID": 0.55
+      },
+      "minCashRequirementPct": 0.28,
+      "minCashRequirementAmount": 500000,
+      "maxDrawdownTolerancePct": 0.1,
+      "rebalancingPreference": "MONTHLY",
+      "minLiquidityRequirement": "HIGH",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-006",
+      "name": "Meera Iyer",
+      "clientCategory": "CONSERVATIVE",
+      "initialInvestment": 158000,
+      "investmentGoal": "INCOME_GENERATION",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 3,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES",
+        "EQUITY_FUNDS"
+      ],
+      "restrictedAssets": [
+        "CORP-BBB-YLD"
+      ],
+      "maxExposurePerAsset": 0.27,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.6,
+        "CORPORATE_BONDS": 0.35,
+        "EQUITY_FUNDS": 0.15,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.28,
+      "minCashRequirementAmount": 35500,
+      "maxDrawdownTolerancePct": 0.07,
+      "rebalancingPreference": "MONTHLY",
+      "minLiquidityRequirement": "HIGH",
+      "maxAllowedAssetRisk": "LOW",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-007",
+      "name": "Kabir Verma",
+      "clientCategory": "MODERATE",
+      "initialInvestment": 3875000,
+      "investmentGoal": "INCOME_GENERATION",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 4,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.27,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.09,
+      "minCashRequirementAmount": 279000,
+      "maxDrawdownTolerancePct": 0.08,
+      "rebalancingPreference": "QUARTERLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-008",
+      "name": "Neha Rao",
+      "clientCategory": "BALANCED",
+      "initialInvestment": 983000,
+      "investmentGoal": "RETIREMENT_CORPUS",
+      "riskTolerance": "MODERATE",
+      "investmentHorizonYears": 5,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.19,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.35,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.12,
+      "minCashRequirementAmount": 94500,
+      "maxDrawdownTolerancePct": 0.19,
+      "rebalancingPreference": "THRESHOLD_3PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-009",
+      "name": "Aditya Joshi",
+      "clientCategory": "GROWTH",
+      "initialInvestment": 656000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 15,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [
+        "EQF-EM-GROWTH"
+      ],
+      "maxExposurePerAsset": 0.3,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.45,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.05,
+      "minCashRequirementAmount": 26000,
+      "maxDrawdownTolerancePct": 0.22,
+      "rebalancingPreference": "THRESHOLD_5PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-010",
+      "name": "Kavya Kulkarni",
+      "clientCategory": "AGGRESSIVE",
+      "initialInvestment": 168000,
+      "investmentGoal": "WEALTH_ACCUMULATION",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 20,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.25,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.55,
+        "GOLD": 0.25,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.03,
+      "minCashRequirementAmount": 4000,
+      "maxDrawdownTolerancePct": 0.25,
+      "rebalancingPreference": "MONTHLY",
+      "minLiquidityRequirement": "LOW",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-011",
+      "name": "Siddharth Desai",
+      "clientCategory": "CONSERVATIVE",
+      "initialInvestment": 285000,
+      "investmentGoal": "LIQUIDITY_RESERVE",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 1,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.26,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.6,
+        "CORPORATE_BONDS": 0.35,
+        "EQUITY_FUNDS": 0.15,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.27,
+      "minCashRequirementAmount": 61500,
+      "maxDrawdownTolerancePct": 0.06,
+      "rebalancingPreference": "QUARTERLY",
+      "minLiquidityRequirement": "HIGH",
+      "maxAllowedAssetRisk": "LOW",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-012",
+      "name": "Ishita Malhotra",
+      "clientCategory": "MODERATE",
+      "initialInvestment": 271000,
+      "investmentGoal": "LIQUIDITY_RESERVE",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 6,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [
+        "LCE-TECH-LEAD"
+      ],
+      "maxExposurePerAsset": 0.21,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.1,
+      "minCashRequirementAmount": 21500,
+      "maxDrawdownTolerancePct": 0.11,
+      "rebalancingPreference": "THRESHOLD_3PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-013",
+      "name": "Arjun Reddy",
+      "clientCategory": "BALANCED",
+      "initialInvestment": 638000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "MODERATE",
+      "investmentHorizonYears": 9,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.21,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.35,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.12,
+      "minCashRequirementAmount": 61000,
+      "maxDrawdownTolerancePct": 0.14,
+      "rebalancingPreference": "THRESHOLD_5PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-014",
+      "name": "Diya Bose",
+      "clientCategory": "GROWTH",
+      "initialInvestment": 2198000,
+      "investmentGoal": "WEALTH_ACCUMULATION",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 17,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.25,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.45,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.06,
+      "minCashRequirementAmount": 105500,
+      "maxDrawdownTolerancePct": 0.21,
+      "rebalancingPreference": "MONTHLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-015",
+      "name": "Nikhil Sen",
+      "clientCategory": "AGGRESSIVE",
+      "initialInvestment": 335000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 14,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [
+        "GLD-BULLION-ETF"
+      ],
+      "maxExposurePerAsset": 0.35,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.55,
+        "GOLD": 0.25,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.03,
+      "minCashRequirementAmount": 8000,
+      "maxDrawdownTolerancePct": 0.32,
+      "rebalancingPreference": "QUARTERLY",
+      "minLiquidityRequirement": "LOW",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-016",
+      "name": "Riya Chatterjee",
+      "clientCategory": "CONSERVATIVE",
+      "initialInvestment": 740000,
+      "investmentGoal": "INCOME_GENERATION",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 2,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES",
+        "EQUITY_FUNDS"
+      ],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.32,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.6,
+        "CORPORATE_BONDS": 0.35,
+        "EQUITY_FUNDS": 0.15,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.27,
+      "minCashRequirementAmount": 160000,
+      "maxDrawdownTolerancePct": 0.09,
+      "rebalancingPreference": "THRESHOLD_3PCT",
+      "minLiquidityRequirement": "HIGH",
+      "maxAllowedAssetRisk": "LOW",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-017",
+      "name": "Karan Agarwal",
+      "clientCategory": "MODERATE",
+      "initialInvestment": 84000,
+      "investmentGoal": "LIQUIDITY_RESERVE",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 6,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.22,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.12,
+      "minCashRequirementAmount": 8000,
+      "maxDrawdownTolerancePct": 0.09,
+      "rebalancingPreference": "THRESHOLD_5PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-018",
+      "name": "Shreya Bansal",
+      "clientCategory": "BALANCED",
+      "initialInvestment": 317000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "MODERATE",
+      "investmentHorizonYears": 5,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [
+        "CORP-BBB-YLD"
+      ],
+      "maxExposurePerAsset": 0.19,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.35,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.06,
+      "minCashRequirementAmount": 15000,
+      "maxDrawdownTolerancePct": 0.12,
+      "rebalancingPreference": "MONTHLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-019",
+      "name": "Dev Gupta",
+      "clientCategory": "GROWTH",
+      "initialInvestment": 2546000,
+      "investmentGoal": "RETIREMENT_CORPUS",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 12,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.24,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.45,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.04,
+      "minCashRequirementAmount": 81500,
+      "maxDrawdownTolerancePct": 0.24,
+      "rebalancingPreference": "QUARTERLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-020",
+      "name": "Tara Singh",
+      "clientCategory": "AGGRESSIVE",
+      "initialInvestment": 142000,
+      "investmentGoal": "WEALTH_ACCUMULATION",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 22,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.38,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.55,
+        "GOLD": 0.25,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.06,
+      "minCashRequirementAmount": 7000,
+      "maxDrawdownTolerancePct": 0.34,
+      "rebalancingPreference": "THRESHOLD_3PCT",
+      "minLiquidityRequirement": "LOW",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-021",
+      "name": "Marcus Vance",
+      "clientCategory": "CONSERVATIVE",
+      "initialInvestment": 136000,
+      "investmentGoal": "CAPITAL_PRESERVATION",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 1,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [
+        "EQF-EM-GROWTH"
+      ],
+      "maxExposurePerAsset": 0.28,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.6,
+        "CORPORATE_BONDS": 0.35,
+        "EQUITY_FUNDS": 0.15,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.16,
+      "minCashRequirementAmount": 17500,
+      "maxDrawdownTolerancePct": 0.08,
+      "rebalancingPreference": "THRESHOLD_5PCT",
+      "minLiquidityRequirement": "HIGH",
+      "maxAllowedAssetRisk": "LOW",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-022",
+      "name": "Elena Sterling",
+      "clientCategory": "MODERATE",
+      "initialInvestment": 85000,
+      "investmentGoal": "LIQUIDITY_RESERVE",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 7,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.26,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.11,
+      "minCashRequirementAmount": 7500,
+      "maxDrawdownTolerancePct": 0.12,
+      "rebalancingPreference": "MONTHLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-023",
+      "name": "Julian Mercer",
+      "clientCategory": "BALANCED",
+      "initialInvestment": 383000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "MODERATE",
+      "investmentHorizonYears": 10,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.24,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.35,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.1,
+      "minCashRequirementAmount": 30500,
+      "maxDrawdownTolerancePct": 0.16,
+      "rebalancingPreference": "QUARTERLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-024",
+      "name": "Clara Thorne",
+      "clientCategory": "GROWTH",
+      "initialInvestment": 1631000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 18,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [
+        "LCE-TECH-LEAD"
+      ],
+      "maxExposurePerAsset": 0.3,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.45,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.05,
+      "minCashRequirementAmount": 65000,
+      "maxDrawdownTolerancePct": 0.2,
+      "rebalancingPreference": "THRESHOLD_3PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-025",
+      "name": "Nathan Kensington",
+      "clientCategory": "AGGRESSIVE",
+      "initialInvestment": 2302000,
+      "investmentGoal": "WEALTH_ACCUMULATION",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 21,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.3,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.55,
+        "GOLD": 0.25,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.06,
+      "minCashRequirementAmount": 110500,
+      "maxDrawdownTolerancePct": 0.28,
+      "rebalancingPreference": "THRESHOLD_5PCT",
+      "minLiquidityRequirement": "LOW",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-026",
+      "name": "Sophia Whitmore",
+      "clientCategory": "CONSERVATIVE",
+      "initialInvestment": 248000,
+      "investmentGoal": "LIQUIDITY_RESERVE",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 3,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES",
+        "EQUITY_FUNDS"
+      ],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.32,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.6,
+        "CORPORATE_BONDS": 0.35,
+        "EQUITY_FUNDS": 0.15,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.19,
+      "minCashRequirementAmount": 37500,
+      "maxDrawdownTolerancePct": 0.08,
+      "rebalancingPreference": "MONTHLY",
+      "minLiquidityRequirement": "HIGH",
+      "maxAllowedAssetRisk": "LOW",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-027",
+      "name": "Oliver Prescott",
+      "clientCategory": "MODERATE",
+      "initialInvestment": 906000,
+      "investmentGoal": "CAPITAL_PRESERVATION",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 3,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [
+        "GLD-BULLION-ETF"
+      ],
+      "maxExposurePerAsset": 0.29,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.11,
+      "minCashRequirementAmount": 79500,
+      "maxDrawdownTolerancePct": 0.14,
+      "rebalancingPreference": "QUARTERLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-028",
+      "name": "Maya Sinclair",
+      "clientCategory": "BALANCED",
+      "initialInvestment": 69000,
+      "investmentGoal": "INCOME_GENERATION",
+      "riskTolerance": "MODERATE",
+      "investmentHorizonYears": 12,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.21,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.35,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.1,
+      "minCashRequirementAmount": 5500,
+      "maxDrawdownTolerancePct": 0.12,
+      "rebalancingPreference": "THRESHOLD_3PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-029",
+      "name": "Lucas Hart",
+      "clientCategory": "GROWTH",
+      "initialInvestment": 80000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 17,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.2,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.45,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.07,
+      "minCashRequirementAmount": 4500,
+      "maxDrawdownTolerancePct": 0.24,
+      "rebalancingPreference": "THRESHOLD_5PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-030",
+      "name": "Hannah Hayes",
+      "clientCategory": "AGGRESSIVE",
+      "initialInvestment": 861000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 20,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [
+        "CORP-BBB-YLD"
+      ],
+      "maxExposurePerAsset": 0.24,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.55,
+        "GOLD": 0.25,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.04,
+      "minCashRequirementAmount": 27500,
+      "maxDrawdownTolerancePct": 0.25,
+      "rebalancingPreference": "MONTHLY",
+      "minLiquidityRequirement": "LOW",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-031",
+      "name": "Ethan Hollis",
+      "clientCategory": "CONSERVATIVE",
+      "initialInvestment": 154000,
+      "investmentGoal": "LIQUIDITY_RESERVE",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 4,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.29,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.6,
+        "CORPORATE_BONDS": 0.35,
+        "EQUITY_FUNDS": 0.15,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.22,
+      "minCashRequirementAmount": 27000,
+      "maxDrawdownTolerancePct": 0.05,
+      "rebalancingPreference": "QUARTERLY",
+      "minLiquidityRequirement": "HIGH",
+      "maxAllowedAssetRisk": "LOW",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-032",
+      "name": "Zara Beckett",
+      "clientCategory": "MODERATE",
+      "initialInvestment": 480000,
+      "investmentGoal": "CAPITAL_PRESERVATION",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 6,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.22,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.12,
+      "minCashRequirementAmount": 46000,
+      "maxDrawdownTolerancePct": 0.13,
+      "rebalancingPreference": "THRESHOLD_3PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-033",
+      "name": "Liam Grant",
+      "clientCategory": "BALANCED",
+      "initialInvestment": 862000,
+      "investmentGoal": "INCOME_GENERATION",
+      "riskTolerance": "MODERATE",
+      "investmentHorizonYears": 8,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [
+        "EQF-EM-GROWTH"
+      ],
+      "maxExposurePerAsset": 0.22,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.35,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.09,
+      "minCashRequirementAmount": 62000,
+      "maxDrawdownTolerancePct": 0.18,
+      "rebalancingPreference": "THRESHOLD_5PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-034",
+      "name": "Nadia Hayes",
+      "clientCategory": "GROWTH",
+      "initialInvestment": 179000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 9,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.24,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.45,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.07,
+      "minCashRequirementAmount": 10000,
+      "maxDrawdownTolerancePct": 0.23,
+      "rebalancingPreference": "MONTHLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-035",
+      "name": "Daniel Rowe",
+      "clientCategory": "AGGRESSIVE",
+      "initialInvestment": 243000,
+      "investmentGoal": "WEALTH_ACCUMULATION",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 13,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.24,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.55,
+        "GOLD": 0.25,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.04,
+      "minCashRequirementAmount": 8000,
+      "maxDrawdownTolerancePct": 0.29,
+      "rebalancingPreference": "QUARTERLY",
+      "minLiquidityRequirement": "LOW",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-036",
+      "name": "Chloe Cross",
+      "clientCategory": "CONSERVATIVE",
+      "initialInvestment": 69000,
+      "investmentGoal": "INCOME_GENERATION",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 2,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES",
+        "EQUITY_FUNDS"
+      ],
+      "restrictedAssets": [
+        "LCE-TECH-LEAD"
+      ],
+      "maxExposurePerAsset": 0.22,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.6,
+        "CORPORATE_BONDS": 0.35,
+        "EQUITY_FUNDS": 0.15,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.17,
+      "minCashRequirementAmount": 9500,
+      "maxDrawdownTolerancePct": 0.09,
+      "rebalancingPreference": "THRESHOLD_3PCT",
+      "minLiquidityRequirement": "HIGH",
+      "maxAllowedAssetRisk": "LOW",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-037",
+      "name": "Samuel Blake",
+      "clientCategory": "MODERATE",
+      "initialInvestment": 270000,
+      "investmentGoal": "INCOME_GENERATION",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 7,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.28,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.14,
+      "minCashRequirementAmount": 30000,
+      "maxDrawdownTolerancePct": 0.11,
+      "rebalancingPreference": "THRESHOLD_5PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-038",
+      "name": "Aria Reed",
+      "clientCategory": "BALANCED",
+      "initialInvestment": 253000,
+      "investmentGoal": "INCOME_GENERATION",
+      "riskTolerance": "MODERATE",
+      "investmentHorizonYears": 10,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.21,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.35,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.08,
+      "minCashRequirementAmount": 16000,
+      "maxDrawdownTolerancePct": 0.19,
+      "rebalancingPreference": "MONTHLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-039",
+      "name": "Benjamin Cole",
+      "clientCategory": "GROWTH",
+      "initialInvestment": 464000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 18,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [
+        "GLD-BULLION-ETF"
+      ],
+      "maxExposurePerAsset": 0.21,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.45,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.08,
+      "minCashRequirementAmount": 29500,
+      "maxDrawdownTolerancePct": 0.22,
+      "rebalancingPreference": "QUARTERLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-040",
+      "name": "Leah Ford",
+      "clientCategory": "AGGRESSIVE",
+      "initialInvestment": 252000,
+      "investmentGoal": "RETIREMENT_CORPUS",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 15,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.34,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.55,
+        "GOLD": 0.25,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.05,
+      "minCashRequirementAmount": 10000,
+      "maxDrawdownTolerancePct": 0.25,
+      "rebalancingPreference": "THRESHOLD_3PCT",
+      "minLiquidityRequirement": "LOW",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-041",
+      "name": "Rishi Subramanian",
+      "clientCategory": "CONSERVATIVE",
+      "initialInvestment": 497000,
+      "investmentGoal": "INCOME_GENERATION",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 3,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.27,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.6,
+        "CORPORATE_BONDS": 0.35,
+        "EQUITY_FUNDS": 0.15,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.18,
+      "minCashRequirementAmount": 71500,
+      "maxDrawdownTolerancePct": 0.08,
+      "rebalancingPreference": "THRESHOLD_5PCT",
+      "minLiquidityRequirement": "HIGH",
+      "maxAllowedAssetRisk": "LOW",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-042",
+      "name": "Sana Krishnan",
+      "clientCategory": "MODERATE",
+      "initialInvestment": 2845000,
+      "investmentGoal": "LIQUIDITY_RESERVE",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 7,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [
+        "CORP-BBB-YLD"
+      ],
+      "maxExposurePerAsset": 0.2,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.14,
+      "minCashRequirementAmount": 318500,
+      "maxDrawdownTolerancePct": 0.13,
+      "rebalancingPreference": "MONTHLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-043",
+      "name": "Varun Menon",
+      "clientCategory": "BALANCED",
+      "initialInvestment": 4260000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "MODERATE",
+      "investmentHorizonYears": 9,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.19,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.35,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.1,
+      "minCashRequirementAmount": 341000,
+      "maxDrawdownTolerancePct": 0.17,
+      "rebalancingPreference": "QUARTERLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-044",
+      "name": "Pooja Pillai",
+      "clientCategory": "GROWTH",
+      "initialInvestment": 168000,
+      "investmentGoal": "RETIREMENT_CORPUS",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 14,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.27,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.45,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.08,
+      "minCashRequirementAmount": 11000,
+      "maxDrawdownTolerancePct": 0.26,
+      "rebalancingPreference": "THRESHOLD_3PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-045",
+      "name": "Harsh Kaur",
+      "clientCategory": "AGGRESSIVE",
+      "initialInvestment": 755000,
+      "investmentGoal": "WEALTH_ACCUMULATION",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 17,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [
+        "EQF-EM-GROWTH"
+      ],
+      "maxExposurePerAsset": 0.29,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.55,
+        "GOLD": 0.25,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.05,
+      "minCashRequirementAmount": 30000,
+      "maxDrawdownTolerancePct": 0.33,
+      "rebalancingPreference": "THRESHOLD_5PCT",
+      "minLiquidityRequirement": "LOW",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-046",
+      "name": "Sneha Chauhan",
+      "clientCategory": "CONSERVATIVE",
+      "initialInvestment": 799000,
+      "investmentGoal": "CAPITAL_PRESERVATION",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 4,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES",
+        "EQUITY_FUNDS"
+      ],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.3,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.6,
+        "CORPORATE_BONDS": 0.35,
+        "EQUITY_FUNDS": 0.15,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.22,
+      "minCashRequirementAmount": 140500,
+      "maxDrawdownTolerancePct": 0.07,
+      "rebalancingPreference": "MONTHLY",
+      "minLiquidityRequirement": "HIGH",
+      "maxAllowedAssetRisk": "LOW",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-047",
+      "name": "Manav Tiwari",
+      "clientCategory": "MODERATE",
+      "initialInvestment": 84000,
+      "investmentGoal": "LIQUIDITY_RESERVE",
+      "riskTolerance": "LOW",
+      "investmentHorizonYears": 5,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.27,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.2,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.16,
+      "minCashRequirementAmount": 11000,
+      "maxDrawdownTolerancePct": 0.1,
+      "rebalancingPreference": "QUARTERLY",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-048",
+      "name": "Aditi Mishra",
+      "clientCategory": "BALANCED",
+      "initialInvestment": 254000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "MODERATE",
+      "investmentHorizonYears": 12,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [
+        "LARGE_CAP_EQUITIES"
+      ],
+      "restrictedAssets": [
+        "LCE-TECH-LEAD"
+      ],
+      "maxExposurePerAsset": 0.19,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.35,
+        "LARGE_CAP_EQUITIES": 0.35,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.11,
+      "minCashRequirementAmount": 22500,
+      "maxDrawdownTolerancePct": 0.17,
+      "rebalancingPreference": "THRESHOLD_3PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "MEDIUM",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-049",
+      "name": "Gaurav Jain",
+      "clientCategory": "GROWTH",
+      "initialInvestment": 2137000,
+      "investmentGoal": "WEALTH_ACCUMULATION",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 15,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.25,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.45,
+        "GOLD": 0.18,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.08,
+      "minCashRequirementAmount": 137000,
+      "maxDrawdownTolerancePct": 0.22,
+      "rebalancingPreference": "THRESHOLD_5PCT",
+      "minLiquidityRequirement": "MEDIUM",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "clientId": "CLI-050",
+      "name": "Tanvi Shah",
+      "clientCategory": "AGGRESSIVE",
+      "initialInvestment": 84000,
+      "investmentGoal": "BALANCED_GROWTH",
+      "riskTolerance": "HIGH",
+      "investmentHorizonYears": 17,
+      "allowedCategories": [
+        "GOVERNMENT_BONDS",
+        "CORPORATE_BONDS",
+        "EQUITY_FUNDS",
+        "LARGE_CAP_EQUITIES",
+        "GOLD",
+        "CASH_LIQUID"
+      ],
+      "restrictedCategories": [],
+      "restrictedAssets": [],
+      "maxExposurePerAsset": 0.37,
+      "maxExposurePerCategory": {
+        "GOVERNMENT_BONDS": 0.45,
+        "CORPORATE_BONDS": 0.4,
+        "EQUITY_FUNDS": 0.5,
+        "LARGE_CAP_EQUITIES": 0.55,
+        "GOLD": 0.25,
+        "CASH_LIQUID": 0.6
+      },
+      "minCashRequirementPct": 0.06,
+      "minCashRequirementAmount": 4000,
+      "maxDrawdownTolerancePct": 0.34,
+      "rebalancingPreference": "MONTHLY",
+      "minLiquidityRequirement": "LOW",
+      "maxAllowedAssetRisk": "HIGH",
+      "policyVersion": 1,
+      "policyValid": true,
+      "policyErrors": [],
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "GOV-UST-5Y",
+      "symbol": "UST5Y",
+      "name": "Simulated Sovereign 5Y Treasury Bond Index",
+      "category": "GOVERNMENT_BONDS",
+      "initialPrice": 100,
+      "expectedAnnualReturn": 0.044,
+      "annualizedVolatility": 0.045,
+      "riskClassification": "LOW",
+      "liquidityClassification": "HIGH",
+      "eligibleClientCategories": [
+        "CONSERVATIVE",
+        "MODERATE",
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 500,
+      "feeBps": 5,
+      "currentPrice": 100,
+      "historicalReturns": [
+        0.015176,
+        0.000428,
+        0.023767,
+        0.016561,
+        -0.008077,
+        0.011223,
+        0.018093,
+        -0.014433,
+        0.015717,
+        0.015603,
+        0.014423,
+        0.004793
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 90.7588,
+          "returnPct": 1.518,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 90.7976,
+          "returnPct": 0.043,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 92.9556,
+          "returnPct": 2.377,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 94.4951,
+          "returnPct": 1.656,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 93.7318,
+          "returnPct": -0.808,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 94.7838,
+          "returnPct": 1.122,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 96.4987,
+          "returnPct": 1.809,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 95.1059,
+          "returnPct": -1.443,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 96.6007,
+          "returnPct": 1.572,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 98.108,
+          "returnPct": 1.56,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 99.523,
+          "returnPct": 1.442,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 100,
+          "returnPct": 0.479,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "assetId": "GOV-UST-10Y",
+      "symbol": "UST10Y",
+      "name": "Simulated Sovereign 10Y Treasury Bond Index",
+      "category": "GOVERNMENT_BONDS",
+      "initialPrice": 102.5,
+      "expectedAnnualReturn": 0.049,
+      "annualizedVolatility": 0.072,
+      "riskClassification": "LOW",
+      "liquidityClassification": "HIGH",
+      "eligibleClientCategories": [
+        "CONSERVATIVE",
+        "MODERATE",
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 500,
+      "feeBps": 5,
+      "currentPrice": 102.5,
+      "historicalReturns": [
+        0.033551,
+        -0.00726,
+        0.023021,
+        -0.006447,
+        -0.004541,
+        0.025292,
+        0.043073,
+        -0.013812,
+        0.027307,
+        0.004518,
+        0.029031,
+        0.007769
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 90.4107,
+          "returnPct": 3.355,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 89.7543,
+          "returnPct": -0.726,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 91.8206,
+          "returnPct": 2.302,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 91.2286,
+          "returnPct": -0.645,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 90.8143,
+          "returnPct": -0.454,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 93.1112,
+          "returnPct": 2.529,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 97.1218,
+          "returnPct": 4.307,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 95.7804,
+          "returnPct": -1.381,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 98.3958,
+          "returnPct": 2.731,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 98.8404,
+          "returnPct": 0.452,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 101.7098,
+          "returnPct": 2.903,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 102.5,
+          "returnPct": 0.777,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "assetId": "CORP-IG-AAA",
+      "symbol": "IGCORP",
+      "name": "Simulated Investment-Grade Corporate Bond ETF",
+      "category": "CORPORATE_BONDS",
+      "initialPrice": 98.4,
+      "expectedAnnualReturn": 0.058,
+      "annualizedVolatility": 0.068,
+      "riskClassification": "LOW",
+      "liquidityClassification": "HIGH",
+      "eligibleClientCategories": [
+        "CONSERVATIVE",
+        "MODERATE",
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 1000,
+      "feeBps": 8,
+      "currentPrice": 98.4,
+      "historicalReturns": [
+        0.027704,
+        -0.003109,
+        0.042443,
+        0.014138,
+        -0.020477,
+        0.004627,
+        0.021069,
+        -0.016724,
+        0.050308,
+        0.018699,
+        0.040518,
+        -0.009109
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 85.6663,
+          "returnPct": 2.77,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 85.4,
+          "returnPct": -0.311,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 89.0246,
+          "returnPct": 4.244,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 90.2832,
+          "returnPct": 1.414,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 88.4345,
+          "returnPct": -2.048,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 88.8437,
+          "returnPct": 0.463,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 90.7155,
+          "returnPct": 2.107,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 89.1984,
+          "returnPct": -1.672,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 93.6858,
+          "returnPct": 5.031,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 95.4376,
+          "returnPct": 1.87,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 99.3046,
+          "returnPct": 4.052,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 98.4,
+          "returnPct": -0.911,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "assetId": "CORP-BBB-YLD",
+      "symbol": "CRDYLD",
+      "name": "Simulated Mid-Duration Corporate Credit Fund",
+      "category": "CORPORATE_BONDS",
+      "initialPrice": 95,
+      "expectedAnnualReturn": 0.069,
+      "annualizedVolatility": 0.095,
+      "riskClassification": "MEDIUM",
+      "liquidityClassification": "MEDIUM",
+      "eligibleClientCategories": [
+        "MODERATE",
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 2500,
+      "feeBps": 10,
+      "currentPrice": 95,
+      "historicalReturns": [
+        0.021448,
+        -0.015478,
+        0.057109,
+        0.047257,
+        0.010611,
+        0.054016,
+        0.00929,
+        -0.002177,
+        0.055151,
+        0.010226,
+        0.038025,
+        -0.011268
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 74.2685,
+          "returnPct": 2.145,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 73.119,
+          "returnPct": -1.548,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 77.2948,
+          "returnPct": 5.711,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 80.9475,
+          "returnPct": 4.726,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 81.8064,
+          "returnPct": 1.061,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 86.2253,
+          "returnPct": 5.402,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 87.0263,
+          "returnPct": 0.929,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 86.8368,
+          "returnPct": -0.218,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 91.626,
+          "returnPct": 5.515,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 92.563,
+          "returnPct": 1.023,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 96.0827,
+          "returnPct": 3.803,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 95,
+          "returnPct": -1.127,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "assetId": "EQF-BROAD-MKT",
+      "symbol": "BROADEQ",
+      "name": "Simulated Broad Market Core Equity Index Fund",
+      "category": "EQUITY_FUNDS",
+      "initialPrice": 150,
+      "expectedAnnualReturn": 0.096,
+      "annualizedVolatility": 0.148,
+      "riskClassification": "MEDIUM",
+      "liquidityClassification": "HIGH",
+      "eligibleClientCategories": [
+        "MODERATE",
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 500,
+      "feeBps": 10,
+      "currentPrice": 150,
+      "historicalReturns": [
+        0.036093,
+        0.022334,
+        0.025644,
+        0.120745,
+        -0.052351,
+        -0.011943,
+        -0.033629,
+        0.010228,
+        0.029321,
+        0.002938,
+        0.038667,
+        -0.034315
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 134.8545,
+          "returnPct": 3.609,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 137.8663,
+          "returnPct": 2.233,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 141.4018,
+          "returnPct": 2.564,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 158.4754,
+          "returnPct": 12.075,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 150.179,
+          "returnPct": -5.235,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 148.3854,
+          "returnPct": -1.194,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 143.3954,
+          "returnPct": -3.363,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 144.862,
+          "returnPct": 1.023,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 149.1095,
+          "returnPct": 2.932,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 149.5476,
+          "returnPct": 0.294,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 155.3302,
+          "returnPct": 3.867,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 150,
+          "returnPct": -3.431,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "assetId": "EQF-GLOBAL-DIV",
+      "symbol": "GLBDIV",
+      "name": "Simulated Global Quality Dividend Equity Fund",
+      "category": "EQUITY_FUNDS",
+      "initialPrice": 124,
+      "expectedAnnualReturn": 0.088,
+      "annualizedVolatility": 0.132,
+      "riskClassification": "MEDIUM",
+      "liquidityClassification": "HIGH",
+      "eligibleClientCategories": [
+        "CONSERVATIVE",
+        "MODERATE",
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 500,
+      "feeBps": 10,
+      "currentPrice": 124,
+      "historicalReturns": [
+        0.033234,
+        -0.019921,
+        0.004687,
+        0.058232,
+        -0.011573,
+        -0.01141,
+        -0.002141,
+        0.015462,
+        0.027244,
+        0.004049,
+        0.004567,
+        -0.065123
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 124.0776,
+          "returnPct": 3.323,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 121.6058,
+          "returnPct": -1.992,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 122.1758,
+          "returnPct": 0.469,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 129.2904,
+          "returnPct": 5.823,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 127.7941,
+          "returnPct": -1.157,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 126.3359,
+          "returnPct": -1.141,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 126.0655,
+          "returnPct": -0.214,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 128.0147,
+          "returnPct": 1.546,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 131.5023,
+          "returnPct": 2.724,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 132.0348,
+          "returnPct": 0.405,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 132.6378,
+          "returnPct": 0.457,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 124,
+          "returnPct": -6.512,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "assetId": "EQF-EM-GROWTH",
+      "symbol": "EMGRW",
+      "name": "Simulated Emerging Growth Equity Fund",
+      "category": "EQUITY_FUNDS",
+      "initialPrice": 84,
+      "expectedAnnualReturn": 0.118,
+      "annualizedVolatility": 0.215,
+      "riskClassification": "HIGH",
+      "liquidityClassification": "MEDIUM",
+      "eligibleClientCategories": [
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 1000,
+      "feeBps": 15,
+      "currentPrice": 84,
+      "historicalReturns": [
+        0.138289,
+        0.096902,
+        -0.042268,
+        0.158159,
+        -0.011974,
+        -0.042138,
+        0.019297,
+        0.035799,
+        0.007548,
+        -0.011214,
+        0.111809,
+        -0.09765
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 69.1319,
+          "returnPct": 13.829,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 75.8309,
+          "returnPct": 9.69,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 72.6257,
+          "returnPct": -4.227,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 84.1121,
+          "returnPct": 15.816,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 83.1049,
+          "returnPct": -1.197,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 79.6031,
+          "returnPct": -4.214,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 81.1392,
+          "returnPct": 1.93,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 84.0439,
+          "returnPct": 3.58,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 84.6782,
+          "returnPct": 0.755,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 83.7286,
+          "returnPct": -1.121,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 93.0903,
+          "returnPct": 11.181,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 84,
+          "returnPct": -9.765,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "assetId": "LCE-TECH-LEAD",
+      "symbol": "SIMTECH",
+      "name": "Simulated Large-Cap Technology Basket",
+      "category": "LARGE_CAP_EQUITIES",
+      "initialPrice": 210,
+      "expectedAnnualReturn": 0.125,
+      "annualizedVolatility": 0.225,
+      "riskClassification": "HIGH",
+      "liquidityClassification": "HIGH",
+      "eligibleClientCategories": [
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 500,
+      "feeBps": 10,
+      "currentPrice": 210,
+      "historicalReturns": [
+        0.062109,
+        0.037719,
+        -0.118114,
+        0.126696,
+        -0.056494,
+        -0.121281,
+        -0.066525,
+        0.014854,
+        0.03679,
+        -0.087456,
+        0.03573,
+        -0.046034
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 277.3929,
+          "returnPct": 6.211,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 287.8559,
+          "returnPct": 3.772,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 253.8561,
+          "returnPct": -11.811,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 286.0186,
+          "returnPct": 12.67,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 269.8603,
+          "returnPct": -5.649,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 237.1313,
+          "returnPct": -12.128,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 221.3562,
+          "returnPct": -6.652,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 224.6442,
+          "returnPct": 1.485,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 232.9089,
+          "returnPct": 3.679,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 212.5396,
+          "returnPct": -8.746,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 220.1336,
+          "returnPct": 3.573,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 210,
+          "returnPct": -4.603,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "assetId": "LCE-HLTH-BLUE",
+      "symbol": "SIMHLTH",
+      "name": "Simulated Large-Cap Healthcare Leaders",
+      "category": "LARGE_CAP_EQUITIES",
+      "initialPrice": 165,
+      "expectedAnnualReturn": 0.098,
+      "annualizedVolatility": 0.158,
+      "riskClassification": "MEDIUM",
+      "liquidityClassification": "HIGH",
+      "eligibleClientCategories": [
+        "MODERATE",
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 500,
+      "feeBps": 10,
+      "currentPrice": 165,
+      "historicalReturns": [
+        0.079607,
+        0.010989,
+        -0.011604,
+        0.102305,
+        -0.010768,
+        -0.032718,
+        -0.055239,
+        0.022852,
+        0.050348,
+        -0.041347,
+        0.062672,
+        -0.02505
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 155.2896,
+          "returnPct": 7.961,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 156.9961,
+          "returnPct": 1.099,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 155.1743,
+          "returnPct": -1.16,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 171.0495,
+          "returnPct": 10.23,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 169.2076,
+          "returnPct": -1.077,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 163.6715,
+          "returnPct": -3.272,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 154.6304,
+          "returnPct": -5.524,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 158.164,
+          "returnPct": 2.285,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 166.1273,
+          "returnPct": 5.035,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 159.2584,
+          "returnPct": -4.135,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 169.2394,
+          "returnPct": 6.267,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 165,
+          "returnPct": -2.505,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "assetId": "LCE-FIN-CORE",
+      "symbol": "SIMFIN",
+      "name": "Simulated Large-Cap Financials & Industrials",
+      "category": "LARGE_CAP_EQUITIES",
+      "initialPrice": 142,
+      "expectedAnnualReturn": 0.104,
+      "annualizedVolatility": 0.178,
+      "riskClassification": "MEDIUM",
+      "liquidityClassification": "HIGH",
+      "eligibleClientCategories": [
+        "MODERATE",
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 500,
+      "feeBps": 10,
+      "currentPrice": 142,
+      "historicalReturns": [
+        0.040176,
+        -0.005261,
+        0.013043,
+        0.095774,
+        -0.037198,
+        0.003942,
+        -0.0388,
+        0.003298,
+        -0.011375,
+        -0.04105,
+        0.116035,
+        -0.040017
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 135.8226,
+          "returnPct": 4.018,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 135.1081,
+          "returnPct": -0.526,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 136.8703,
+          "returnPct": 1.304,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 149.9789,
+          "returnPct": 9.577,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 144.4,
+          "returnPct": -3.72,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 144.9692,
+          "returnPct": 0.394,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 139.3444,
+          "returnPct": -3.88,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 139.8039,
+          "returnPct": 0.33,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 138.2137,
+          "returnPct": -1.137,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 132.54,
+          "returnPct": -4.105,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 147.9193,
+          "returnPct": 11.604,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 142,
+          "returnPct": -4.002,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "assetId": "GLD-BULLION-ETF",
+      "symbol": "SIMGLD",
+      "name": "Simulated Physical Gold Bullion Trust",
+      "category": "GOLD",
+      "initialPrice": 185,
+      "expectedAnnualReturn": 0.062,
+      "annualizedVolatility": 0.135,
+      "riskClassification": "MEDIUM",
+      "liquidityClassification": "HIGH",
+      "eligibleClientCategories": [
+        "CONSERVATIVE",
+        "MODERATE",
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 250,
+      "feeBps": 6,
+      "currentPrice": 185,
+      "historicalReturns": [
+        -0.007715,
+        -0.015171,
+        0.005047,
+        -0.012619,
+        0.041387,
+        -0.028436,
+        -0.041838,
+        -0.016147,
+        -0.012538,
+        -0.031777,
+        0.008807,
+        0.022994
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 201.1454,
+          "returnPct": -0.771,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 198.0938,
+          "returnPct": -1.517,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 199.0936,
+          "returnPct": 0.505,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 196.5812,
+          "returnPct": -1.262,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 204.7171,
+          "returnPct": 4.139,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 198.8958,
+          "returnPct": -2.844,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 190.5744,
+          "returnPct": -4.184,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 187.4972,
+          "returnPct": -1.615,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 185.1464,
+          "returnPct": -1.254,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 179.263,
+          "returnPct": -3.178,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 180.8417,
+          "returnPct": 0.881,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 185,
+          "returnPct": 2.299,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "assetId": "GLD-SOV-TRANCHE",
+      "symbol": "SOVGLD",
+      "name": "Simulated Sovereign Gold Reserve Certificate",
+      "category": "GOLD",
+      "initialPrice": 192,
+      "expectedAnnualReturn": 0.065,
+      "annualizedVolatility": 0.128,
+      "riskClassification": "LOW",
+      "liquidityClassification": "MEDIUM",
+      "eligibleClientCategories": [
+        "CONSERVATIVE",
+        "MODERATE",
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 1000,
+      "feeBps": 5,
+      "currentPrice": 192,
+      "historicalReturns": [
+        0.003393,
+        -0.007723,
+        -0.028596,
+        -0.019042,
+        0.008513,
+        -0.065055,
+        0.030509,
+        -0.013321,
+        -0.053907,
+        -0.056919,
+        0.055605,
+        -0.037309
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 233.5886,
+          "returnPct": 0.339,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 231.7846,
+          "returnPct": -0.772,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 225.1565,
+          "returnPct": -2.86,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 220.869,
+          "returnPct": -1.904,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 222.7493,
+          "returnPct": 0.851,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 208.2583,
+          "returnPct": -6.506,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 214.6121,
+          "returnPct": 3.051,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 211.7532,
+          "returnPct": -1.332,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 200.3383,
+          "returnPct": -5.391,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 188.9352,
+          "returnPct": -5.692,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 199.4409,
+          "returnPct": 5.561,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 192,
+          "returnPct": -3.731,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "assetId": "CSH-TBILL-90D",
+      "symbol": "TBILL90",
+      "name": "Simulated 90-Day T-Bill Money Market Instrument",
+      "category": "CASH_LIQUID",
+      "initialPrice": 100,
+      "expectedAnnualReturn": 0.041,
+      "annualizedVolatility": 0.006,
+      "riskClassification": "LOW",
+      "liquidityClassification": "HIGH",
+      "eligibleClientCategories": [
+        "CONSERVATIVE",
+        "MODERATE",
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 100,
+      "feeBps": 0,
+      "currentPrice": 100,
+      "historicalReturns": [
+        0.004462,
+        0.001949,
+        0.002582,
+        0.004522,
+        0.002744,
+        0.003153,
+        0.005126,
+        0.00442,
+        0.00382,
+        0.004684,
+        0.001634,
+        0.004786
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 96.1422,
+          "returnPct": 0.446,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 96.3296,
+          "returnPct": 0.195,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 96.5783,
+          "returnPct": 0.258,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 97.015,
+          "returnPct": 0.452,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 97.2812,
+          "returnPct": 0.274,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 97.5879,
+          "returnPct": 0.315,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 98.0882,
+          "returnPct": 0.513,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 98.5217,
+          "returnPct": 0.442,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 98.8981,
+          "returnPct": 0.382,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 99.3613,
+          "returnPct": 0.468,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 99.5237,
+          "returnPct": 0.163,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 100,
+          "returnPct": 0.479,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    },
+    {
+      "assetId": "CSH-LIQ-ULTRA",
+      "symbol": "LIQPLUS",
+      "name": "Simulated Institutional Overnight Liquid Fund",
+      "category": "CASH_LIQUID",
+      "initialPrice": 100,
+      "expectedAnnualReturn": 0.043,
+      "annualizedVolatility": 0.008,
+      "riskClassification": "LOW",
+      "liquidityClassification": "HIGH",
+      "eligibleClientCategories": [
+        "CONSERVATIVE",
+        "MODERATE",
+        "BALANCED",
+        "GROWTH",
+        "AGGRESSIVE"
+      ],
+      "minimumInvestment": 100,
+      "feeBps": 0,
+      "currentPrice": 100,
+      "historicalReturns": [
+        0.007195,
+        0.002791,
+        0.001626,
+        0.004081,
+        0.006201,
+        0.004966,
+        0.005037,
+        0.002732,
+        0.002615,
+        0.005647,
+        0.002635,
+        0.004968
+      ],
+      "priceHistory": [
+        {
+          "month": -11,
+          "price": 95.7717,
+          "returnPct": 0.72,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -10,
+          "price": 96.039,
+          "returnPct": 0.279,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -9,
+          "price": 96.1952,
+          "returnPct": 0.163,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -8,
+          "price": 96.5878,
+          "returnPct": 0.408,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -7,
+          "price": 97.1867,
+          "returnPct": 0.62,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -6,
+          "price": 97.6693,
+          "returnPct": 0.497,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -5,
+          "price": 98.1613,
+          "returnPct": 0.504,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -4,
+          "price": 98.4295,
+          "returnPct": 0.273,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -3,
+          "price": 98.6869,
+          "returnPct": 0.262,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -2,
+          "price": 99.2441,
+          "returnPct": 0.565,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": -1,
+          "price": 99.5057,
+          "returnPct": 0.264,
+          "scenario": "PRE_SIM_HISTORY"
+        },
+        {
+          "month": 0,
+          "price": 100,
+          "returnPct": 0.497,
+          "scenario": "PRE_SIM_HISTORY"
+        }
+      ],
+      "isSimulated": true,
+      "isSynthetic": true,
+      "dataProvenance": "SYNTHETIC_SEEDED_SIMULATION_v1 (Seed=20260401)",
+      "seed": 20260401
+    }
+  ],
+  "marketData24Months": [
+    {
+      "month": 1,
+      "scenario": "NORMAL",
+      "scenarioDescription": "Balanced macroeconomic growth with moderate inflation and normal cross-asset dispersion.",
+      "prices": {
+        "GOV-UST-5Y": 99.4211,
+        "GOV-UST-10Y": 103.1431,
+        "CORP-IG-AAA": 98.6,
+        "CORP-BBB-YLD": 94.5398,
+        "EQF-BROAD-MKT": 140.8744,
+        "EQF-GLOBAL-DIV": 119.4881,
+        "EQF-EM-GROWTH": 76.8399,
+        "LCE-TECH-LEAD": 202.4786,
+        "LCE-HLTH-BLUE": 158.5058,
+        "LCE-FIN-CORE": 143.5016,
+        "GLD-BULLION-ETF": 168.7702,
+        "GLD-SOV-TRANCHE": 173.7137,
+        "CSH-TBILL-90D": 100.5214,
+        "CSH-LIQ-ULTRA": 100.6085
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -0.579,
+        "GOV-UST-10Y": 0.627,
+        "CORP-IG-AAA": 0.203,
+        "CORP-BBB-YLD": -0.484,
+        "EQF-BROAD-MKT": -6.084,
+        "EQF-GLOBAL-DIV": -3.639,
+        "EQF-EM-GROWTH": -8.524,
+        "LCE-TECH-LEAD": -3.582,
+        "LCE-HLTH-BLUE": -3.936,
+        "LCE-FIN-CORE": 1.057,
+        "GLD-BULLION-ETF": -8.773,
+        "GLD-SOV-TRANCHE": -9.524,
+        "CSH-TBILL-90D": 0.521,
+        "CSH-LIQ-ULTRA": 0.609
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 2,
+      "scenario": "NORMAL",
+      "scenarioDescription": "Balanced macroeconomic growth with moderate inflation and normal cross-asset dispersion.",
+      "prices": {
+        "GOV-UST-5Y": 97.8374,
+        "GOV-UST-10Y": 99.383,
+        "CORP-IG-AAA": 98.3741,
+        "CORP-BBB-YLD": 93.9955,
+        "EQF-BROAD-MKT": 140.0443,
+        "EQF-GLOBAL-DIV": 119.6253,
+        "EQF-EM-GROWTH": 69.904,
+        "LCE-TECH-LEAD": 198.7656,
+        "LCE-HLTH-BLUE": 155.0687,
+        "LCE-FIN-CORE": 139.9572,
+        "GLD-BULLION-ETF": 174.7032,
+        "GLD-SOV-TRANCHE": 175.7311,
+        "CSH-TBILL-90D": 100.7395,
+        "CSH-LIQ-ULTRA": 100.8415
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -1.593,
+        "GOV-UST-10Y": -3.646,
+        "CORP-IG-AAA": -0.229,
+        "CORP-BBB-YLD": -0.576,
+        "EQF-BROAD-MKT": -0.589,
+        "EQF-GLOBAL-DIV": 0.115,
+        "EQF-EM-GROWTH": -9.026,
+        "LCE-TECH-LEAD": -1.834,
+        "LCE-HLTH-BLUE": -2.168,
+        "LCE-FIN-CORE": -2.47,
+        "GLD-BULLION-ETF": 3.515,
+        "GLD-SOV-TRANCHE": 1.161,
+        "CSH-TBILL-90D": 0.217,
+        "CSH-LIQ-ULTRA": 0.232
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 3,
+      "scenario": "NORMAL",
+      "scenarioDescription": "Balanced macroeconomic growth with moderate inflation and normal cross-asset dispersion.",
+      "prices": {
+        "GOV-UST-5Y": 100.0279,
+        "GOV-UST-10Y": 103.8022,
+        "CORP-IG-AAA": 101.0288,
+        "CORP-BBB-YLD": 97.4942,
+        "EQF-BROAD-MKT": 140.1063,
+        "EQF-GLOBAL-DIV": 117.9663,
+        "EQF-EM-GROWTH": 75.8823,
+        "LCE-TECH-LEAD": 204.5498,
+        "LCE-HLTH-BLUE": 161.0581,
+        "LCE-FIN-CORE": 142.0597,
+        "GLD-BULLION-ETF": 181.0456,
+        "GLD-SOV-TRANCHE": 182.6983,
+        "CSH-TBILL-90D": 101.1301,
+        "CSH-LIQ-ULTRA": 101.4742
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": 2.239,
+        "GOV-UST-10Y": 4.447,
+        "CORP-IG-AAA": 2.699,
+        "CORP-BBB-YLD": 3.722,
+        "EQF-BROAD-MKT": 0.044,
+        "EQF-GLOBAL-DIV": -1.387,
+        "EQF-EM-GROWTH": 8.552,
+        "LCE-TECH-LEAD": 2.91,
+        "LCE-HLTH-BLUE": 3.862,
+        "LCE-FIN-CORE": 1.502,
+        "GLD-BULLION-ETF": 3.63,
+        "GLD-SOV-TRANCHE": 3.965,
+        "CSH-TBILL-90D": 0.388,
+        "CSH-LIQ-ULTRA": 0.627
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 4,
+      "scenario": "NORMAL",
+      "scenarioDescription": "Balanced macroeconomic growth with moderate inflation and normal cross-asset dispersion.",
+      "prices": {
+        "GOV-UST-5Y": 99.5481,
+        "GOV-UST-10Y": 102.356,
+        "CORP-IG-AAA": 97.6517,
+        "CORP-BBB-YLD": 93.0902,
+        "EQF-BROAD-MKT": 134.7449,
+        "EQF-GLOBAL-DIV": 114.6085,
+        "EQF-EM-GROWTH": 71.8451,
+        "LCE-TECH-LEAD": 204.3339,
+        "LCE-HLTH-BLUE": 153.3642,
+        "LCE-FIN-CORE": 139.0573,
+        "GLD-BULLION-ETF": 179.6225,
+        "GLD-SOV-TRANCHE": 183.2594,
+        "CSH-TBILL-90D": 101.5429,
+        "CSH-LIQ-ULTRA": 101.9866
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -0.48,
+        "GOV-UST-10Y": -1.393,
+        "CORP-IG-AAA": -3.343,
+        "CORP-BBB-YLD": -4.517,
+        "EQF-BROAD-MKT": -3.827,
+        "EQF-GLOBAL-DIV": -2.846,
+        "EQF-EM-GROWTH": -5.32,
+        "LCE-TECH-LEAD": -0.106,
+        "LCE-HLTH-BLUE": -4.777,
+        "LCE-FIN-CORE": -2.113,
+        "GLD-BULLION-ETF": -0.786,
+        "GLD-SOV-TRANCHE": 0.307,
+        "CSH-TBILL-90D": 0.408,
+        "CSH-LIQ-ULTRA": 0.505
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 5,
+      "scenario": "NORMAL",
+      "scenarioDescription": "Balanced macroeconomic growth with moderate inflation and normal cross-asset dispersion.",
+      "prices": {
+        "GOV-UST-5Y": 97.7888,
+        "GOV-UST-10Y": 99.9272,
+        "CORP-IG-AAA": 95.0907,
+        "CORP-BBB-YLD": 90.8785,
+        "EQF-BROAD-MKT": 138.9327,
+        "EQF-GLOBAL-DIV": 117.1101,
+        "EQF-EM-GROWTH": 75.876,
+        "LCE-TECH-LEAD": 231.1183,
+        "LCE-HLTH-BLUE": 162.385,
+        "LCE-FIN-CORE": 147.6933,
+        "GLD-BULLION-ETF": 177.833,
+        "GLD-SOV-TRANCHE": 180.1665,
+        "CSH-TBILL-90D": 101.6662,
+        "CSH-LIQ-ULTRA": 102.0376
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -1.767,
+        "GOV-UST-10Y": -2.373,
+        "CORP-IG-AAA": -2.623,
+        "CORP-BBB-YLD": -2.376,
+        "EQF-BROAD-MKT": 3.108,
+        "EQF-GLOBAL-DIV": 2.183,
+        "EQF-EM-GROWTH": 5.611,
+        "LCE-TECH-LEAD": 13.108,
+        "LCE-HLTH-BLUE": 5.882,
+        "LCE-FIN-CORE": 6.21,
+        "GLD-BULLION-ETF": -0.996,
+        "GLD-SOV-TRANCHE": -1.688,
+        "CSH-TBILL-90D": 0.121,
+        "CSH-LIQ-ULTRA": 0.05
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 6,
+      "scenario": "RISING_RATES",
+      "scenarioDescription": "Central bank tightening cycle: bond yields rise (bond prices dip), liquid cash yield increases, growth equities face duration pressure.",
+      "prices": {
+        "GOV-UST-5Y": 96.9501,
+        "GOV-UST-10Y": 99.6192,
+        "CORP-IG-AAA": 94.0706,
+        "CORP-BBB-YLD": 94.022,
+        "EQF-BROAD-MKT": 141.417,
+        "EQF-GLOBAL-DIV": 118.8984,
+        "EQF-EM-GROWTH": 80.7128,
+        "LCE-TECH-LEAD": 236.6066,
+        "LCE-HLTH-BLUE": 167.2162,
+        "LCE-FIN-CORE": 154.3183,
+        "GLD-BULLION-ETF": 185.7326,
+        "GLD-SOV-TRANCHE": 184.3915,
+        "CSH-TBILL-90D": 101.7652,
+        "CSH-LIQ-ULTRA": 102.1767
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -0.858,
+        "GOV-UST-10Y": -0.308,
+        "CORP-IG-AAA": -1.073,
+        "CORP-BBB-YLD": 3.459,
+        "EQF-BROAD-MKT": 1.788,
+        "EQF-GLOBAL-DIV": 1.527,
+        "EQF-EM-GROWTH": 6.375,
+        "LCE-TECH-LEAD": 2.375,
+        "LCE-HLTH-BLUE": 2.975,
+        "LCE-FIN-CORE": 4.486,
+        "GLD-BULLION-ETF": 4.442,
+        "GLD-SOV-TRANCHE": 2.345,
+        "CSH-TBILL-90D": 0.097,
+        "CSH-LIQ-ULTRA": 0.136
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 7,
+      "scenario": "RISING_RATES",
+      "scenarioDescription": "Central bank tightening cycle: bond yields rise (bond prices dip), liquid cash yield increases, growth equities face duration pressure.",
+      "prices": {
+        "GOV-UST-5Y": 94.495,
+        "GOV-UST-10Y": 96.441,
+        "CORP-IG-AAA": 92.9155,
+        "CORP-BBB-YLD": 89.4414,
+        "EQF-BROAD-MKT": 154.3166,
+        "EQF-GLOBAL-DIV": 114.5415,
+        "EQF-EM-GROWTH": 81.8106,
+        "LCE-TECH-LEAD": 251.6449,
+        "LCE-HLTH-BLUE": 171.9447,
+        "LCE-FIN-CORE": 165.5408,
+        "GLD-BULLION-ETF": 178.0799,
+        "GLD-SOV-TRANCHE": 180.6118,
+        "CSH-TBILL-90D": 102.3315,
+        "CSH-LIQ-ULTRA": 102.579
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -2.532,
+        "GOV-UST-10Y": -3.19,
+        "CORP-IG-AAA": -1.228,
+        "CORP-BBB-YLD": -4.872,
+        "EQF-BROAD-MKT": 9.122,
+        "EQF-GLOBAL-DIV": -3.664,
+        "EQF-EM-GROWTH": 1.36,
+        "LCE-TECH-LEAD": 6.356,
+        "LCE-HLTH-BLUE": 2.828,
+        "LCE-FIN-CORE": 7.272,
+        "GLD-BULLION-ETF": -4.12,
+        "GLD-SOV-TRANCHE": -2.05,
+        "CSH-TBILL-90D": 0.557,
+        "CSH-LIQ-ULTRA": 0.394
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 8,
+      "scenario": "RISING_RATES",
+      "scenarioDescription": "Central bank tightening cycle: bond yields rise (bond prices dip), liquid cash yield increases, growth equities face duration pressure.",
+      "prices": {
+        "GOV-UST-5Y": 93.553,
+        "GOV-UST-10Y": 92.4269,
+        "CORP-IG-AAA": 91.4083,
+        "CORP-BBB-YLD": 85.3728,
+        "EQF-BROAD-MKT": 166.7294,
+        "EQF-GLOBAL-DIV": 128.074,
+        "EQF-EM-GROWTH": 94.9259,
+        "LCE-TECH-LEAD": 276.6907,
+        "LCE-HLTH-BLUE": 193.0882,
+        "LCE-FIN-CORE": 179.219,
+        "GLD-BULLION-ETF": 188.1689,
+        "GLD-SOV-TRANCHE": 189.1183,
+        "CSH-TBILL-90D": 102.8408,
+        "CSH-LIQ-ULTRA": 102.6303
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -0.997,
+        "GOV-UST-10Y": -4.162,
+        "CORP-IG-AAA": -1.622,
+        "CORP-BBB-YLD": -4.549,
+        "EQF-BROAD-MKT": 8.044,
+        "EQF-GLOBAL-DIV": 11.814,
+        "EQF-EM-GROWTH": 16.031,
+        "LCE-TECH-LEAD": 9.953,
+        "LCE-HLTH-BLUE": 12.297,
+        "LCE-FIN-CORE": 8.263,
+        "GLD-BULLION-ETF": 5.665,
+        "GLD-SOV-TRANCHE": 4.71,
+        "CSH-TBILL-90D": 0.498,
+        "CSH-LIQ-ULTRA": 0.05
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 9,
+      "scenario": "RISING_RATES",
+      "scenarioDescription": "Central bank tightening cycle: bond yields rise (bond prices dip), liquid cash yield increases, growth equities face duration pressure.",
+      "prices": {
+        "GOV-UST-5Y": 87.6616,
+        "GOV-UST-10Y": 87.9253,
+        "CORP-IG-AAA": 89.6178,
+        "CORP-BBB-YLD": 84.4446,
+        "EQF-BROAD-MKT": 156.9347,
+        "EQF-GLOBAL-DIV": 127.5358,
+        "EQF-EM-GROWTH": 90.801,
+        "LCE-TECH-LEAD": 275.7194,
+        "LCE-HLTH-BLUE": 196.4894,
+        "LCE-FIN-CORE": 187.7257,
+        "GLD-BULLION-ETF": 178.6573,
+        "GLD-SOV-TRANCHE": 187.2243,
+        "CSH-TBILL-90D": 103.2961,
+        "CSH-LIQ-ULTRA": 103.2084
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -6.297,
+        "GOV-UST-10Y": -4.87,
+        "CORP-IG-AAA": -1.959,
+        "CORP-BBB-YLD": -1.087,
+        "EQF-BROAD-MKT": -5.875,
+        "EQF-GLOBAL-DIV": -0.42,
+        "EQF-EM-GROWTH": -4.345,
+        "LCE-TECH-LEAD": -0.351,
+        "LCE-HLTH-BLUE": 1.761,
+        "LCE-FIN-CORE": 4.747,
+        "GLD-BULLION-ETF": -5.055,
+        "GLD-SOV-TRANCHE": -1.002,
+        "CSH-TBILL-90D": 0.443,
+        "CSH-LIQ-ULTRA": 0.563
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 10,
+      "scenario": "FALLING_EQUITIES",
+      "scenarioDescription": "Risk-off equity drawdown regime: sharp negative equity drift, widening credit spreads, flight-to-quality bid in sovereigns and gold.",
+      "prices": {
+        "GOV-UST-5Y": 86.3625,
+        "GOV-UST-10Y": 89.6744,
+        "CORP-IG-AAA": 92.3237,
+        "CORP-BBB-YLD": 85.3975,
+        "EQF-BROAD-MKT": 162.3152,
+        "EQF-GLOBAL-DIV": 132.322,
+        "EQF-EM-GROWTH": 105.6001,
+        "LCE-TECH-LEAD": 304.3771,
+        "LCE-HLTH-BLUE": 212.0099,
+        "LCE-FIN-CORE": 196.3547,
+        "GLD-BULLION-ETF": 178.3555,
+        "GLD-SOV-TRANCHE": 197.1309,
+        "CSH-TBILL-90D": 103.8201,
+        "CSH-LIQ-ULTRA": 103.8652
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -1.482,
+        "GOV-UST-10Y": 1.989,
+        "CORP-IG-AAA": 3.019,
+        "CORP-BBB-YLD": 1.128,
+        "EQF-BROAD-MKT": 3.429,
+        "EQF-GLOBAL-DIV": 3.753,
+        "EQF-EM-GROWTH": 16.298,
+        "LCE-TECH-LEAD": 10.394,
+        "LCE-HLTH-BLUE": 7.899,
+        "LCE-FIN-CORE": 4.597,
+        "GLD-BULLION-ETF": -0.169,
+        "GLD-SOV-TRANCHE": 5.291,
+        "CSH-TBILL-90D": 0.507,
+        "CSH-LIQ-ULTRA": 0.636
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 11,
+      "scenario": "FALLING_EQUITIES",
+      "scenarioDescription": "Risk-off equity drawdown regime: sharp negative equity drift, widening credit spreads, flight-to-quality bid in sovereigns and gold.",
+      "prices": {
+        "GOV-UST-5Y": 89.097,
+        "GOV-UST-10Y": 92.4537,
+        "CORP-IG-AAA": 93.4535,
+        "CORP-BBB-YLD": 84.6319,
+        "EQF-BROAD-MKT": 169.5523,
+        "EQF-GLOBAL-DIV": 142.1505,
+        "EQF-EM-GROWTH": 112.5839,
+        "LCE-TECH-LEAD": 289.7057,
+        "LCE-HLTH-BLUE": 223.8445,
+        "LCE-FIN-CORE": 198.2532,
+        "GLD-BULLION-ETF": 182.2279,
+        "GLD-SOV-TRANCHE": 200.4038,
+        "CSH-TBILL-90D": 103.9155,
+        "CSH-LIQ-ULTRA": 103.9171
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": 3.166,
+        "GOV-UST-10Y": 3.099,
+        "CORP-IG-AAA": 1.224,
+        "CORP-BBB-YLD": -0.897,
+        "EQF-BROAD-MKT": 4.459,
+        "EQF-GLOBAL-DIV": 7.428,
+        "EQF-EM-GROWTH": 6.613,
+        "LCE-TECH-LEAD": -4.82,
+        "LCE-HLTH-BLUE": 5.582,
+        "LCE-FIN-CORE": 0.967,
+        "GLD-BULLION-ETF": 2.171,
+        "GLD-SOV-TRANCHE": 1.66,
+        "CSH-TBILL-90D": 0.092,
+        "CSH-LIQ-ULTRA": 0.05
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 12,
+      "scenario": "FALLING_EQUITIES",
+      "scenarioDescription": "Risk-off equity drawdown regime: sharp negative equity drift, widening credit spreads, flight-to-quality bid in sovereigns and gold.",
+      "prices": {
+        "GOV-UST-5Y": 89.8872,
+        "GOV-UST-10Y": 91.1123,
+        "CORP-IG-AAA": 92.3255,
+        "CORP-BBB-YLD": 83.0925,
+        "EQF-BROAD-MKT": 168.7545,
+        "EQF-GLOBAL-DIV": 162.758,
+        "EQF-EM-GROWTH": 120.9712,
+        "LCE-TECH-LEAD": 278.3745,
+        "LCE-HLTH-BLUE": 218.3591,
+        "LCE-FIN-CORE": 199.6768,
+        "GLD-BULLION-ETF": 181.6484,
+        "GLD-SOV-TRANCHE": 209.1288,
+        "CSH-TBILL-90D": 104.1193,
+        "CSH-LIQ-ULTRA": 104.2674
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": 0.887,
+        "GOV-UST-10Y": -1.451,
+        "CORP-IG-AAA": -1.207,
+        "CORP-BBB-YLD": -1.819,
+        "EQF-BROAD-MKT": -0.471,
+        "EQF-GLOBAL-DIV": 14.497,
+        "EQF-EM-GROWTH": 7.45,
+        "LCE-TECH-LEAD": -3.911,
+        "LCE-HLTH-BLUE": -2.451,
+        "LCE-FIN-CORE": 0.718,
+        "GLD-BULLION-ETF": -0.318,
+        "GLD-SOV-TRANCHE": 4.354,
+        "CSH-TBILL-90D": 0.196,
+        "CSH-LIQ-ULTRA": 0.337
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 13,
+      "scenario": "FALLING_EQUITIES",
+      "scenarioDescription": "Risk-off equity drawdown regime: sharp negative equity drift, widening credit spreads, flight-to-quality bid in sovereigns and gold.",
+      "prices": {
+        "GOV-UST-5Y": 89.4953,
+        "GOV-UST-10Y": 91.055,
+        "CORP-IG-AAA": 90.5864,
+        "CORP-BBB-YLD": 86.9741,
+        "EQF-BROAD-MKT": 163.2744,
+        "EQF-GLOBAL-DIV": 154.1168,
+        "EQF-EM-GROWTH": 105.4839,
+        "LCE-TECH-LEAD": 244.6123,
+        "LCE-HLTH-BLUE": 215.4892,
+        "LCE-FIN-CORE": 170.4674,
+        "GLD-BULLION-ETF": 191.7331,
+        "GLD-SOV-TRANCHE": 218.7593,
+        "CSH-TBILL-90D": 104.1864,
+        "CSH-LIQ-ULTRA": 104.4319
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -0.436,
+        "GOV-UST-10Y": -0.063,
+        "CORP-IG-AAA": -1.884,
+        "CORP-BBB-YLD": 4.671,
+        "EQF-BROAD-MKT": -3.247,
+        "EQF-GLOBAL-DIV": -5.309,
+        "EQF-EM-GROWTH": -12.802,
+        "LCE-TECH-LEAD": -12.128,
+        "LCE-HLTH-BLUE": -1.314,
+        "LCE-FIN-CORE": -14.628,
+        "GLD-BULLION-ETF": 5.552,
+        "GLD-SOV-TRANCHE": 4.605,
+        "CSH-TBILL-90D": 0.064,
+        "CSH-LIQ-ULTRA": 0.158
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 14,
+      "scenario": "HIGH_VOLATILITY",
+      "scenarioDescription": "Elevated macro uncertainty with wide bidirectional swings and heightened cross-asset volatility.",
+      "prices": {
+        "GOV-UST-5Y": 89.3252,
+        "GOV-UST-10Y": 90.8252,
+        "CORP-IG-AAA": 87.0983,
+        "CORP-BBB-YLD": 81.2377,
+        "EQF-BROAD-MKT": 159.5366,
+        "EQF-GLOBAL-DIV": 148.1419,
+        "EQF-EM-GROWTH": 100.3119,
+        "LCE-TECH-LEAD": 246.8837,
+        "LCE-HLTH-BLUE": 198.864,
+        "LCE-FIN-CORE": 179.6968,
+        "GLD-BULLION-ETF": 191.5356,
+        "GLD-SOV-TRANCHE": 212.8194,
+        "CSH-TBILL-90D": 104.5038,
+        "CSH-LIQ-ULTRA": 104.8473
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -0.19,
+        "GOV-UST-10Y": -0.252,
+        "CORP-IG-AAA": -3.851,
+        "CORP-BBB-YLD": -6.596,
+        "EQF-BROAD-MKT": -2.289,
+        "EQF-GLOBAL-DIV": -3.877,
+        "EQF-EM-GROWTH": -4.903,
+        "LCE-TECH-LEAD": 0.929,
+        "LCE-HLTH-BLUE": -7.715,
+        "LCE-FIN-CORE": 5.414,
+        "GLD-BULLION-ETF": -0.103,
+        "GLD-SOV-TRANCHE": -2.715,
+        "CSH-TBILL-90D": 0.305,
+        "CSH-LIQ-ULTRA": 0.398
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 15,
+      "scenario": "HIGH_VOLATILITY",
+      "scenarioDescription": "Elevated macro uncertainty with wide bidirectional swings and heightened cross-asset volatility.",
+      "prices": {
+        "GOV-UST-5Y": 92.5934,
+        "GOV-UST-10Y": 96.5383,
+        "CORP-IG-AAA": 87.8347,
+        "CORP-BBB-YLD": 83.8399,
+        "EQF-BROAD-MKT": 146.8059,
+        "EQF-GLOBAL-DIV": 144.0708,
+        "EQF-EM-GROWTH": 110.495,
+        "LCE-TECH-LEAD": 237.8295,
+        "LCE-HLTH-BLUE": 171.7277,
+        "LCE-FIN-CORE": 181.8456,
+        "GLD-BULLION-ETF": 181.1418,
+        "GLD-SOV-TRANCHE": 217.4209,
+        "CSH-TBILL-90D": 105.1016,
+        "CSH-LIQ-ULTRA": 105.4361
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": 3.659,
+        "GOV-UST-10Y": 6.29,
+        "CORP-IG-AAA": 0.845,
+        "CORP-BBB-YLD": 3.203,
+        "EQF-BROAD-MKT": -7.98,
+        "EQF-GLOBAL-DIV": -2.748,
+        "EQF-EM-GROWTH": 10.151,
+        "LCE-TECH-LEAD": -3.667,
+        "LCE-HLTH-BLUE": -13.646,
+        "LCE-FIN-CORE": 1.196,
+        "GLD-BULLION-ETF": -5.427,
+        "GLD-SOV-TRANCHE": 2.162,
+        "CSH-TBILL-90D": 0.572,
+        "CSH-LIQ-ULTRA": 0.562
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 16,
+      "scenario": "HIGH_VOLATILITY",
+      "scenarioDescription": "Elevated macro uncertainty with wide bidirectional swings and heightened cross-asset volatility.",
+      "prices": {
+        "GOV-UST-5Y": 93.1623,
+        "GOV-UST-10Y": 97.8388,
+        "CORP-IG-AAA": 91.6454,
+        "CORP-BBB-YLD": 88.5056,
+        "EQF-BROAD-MKT": 171.8287,
+        "EQF-GLOBAL-DIV": 157.5934,
+        "EQF-EM-GROWTH": 122.4453,
+        "LCE-TECH-LEAD": 264.2221,
+        "LCE-HLTH-BLUE": 191.637,
+        "LCE-FIN-CORE": 201.7593,
+        "GLD-BULLION-ETF": 168.9275,
+        "GLD-SOV-TRANCHE": 221.4706,
+        "CSH-TBILL-90D": 105.3902,
+        "CSH-LIQ-ULTRA": 105.8563
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": 0.614,
+        "GOV-UST-10Y": 1.347,
+        "CORP-IG-AAA": 4.338,
+        "CORP-BBB-YLD": 5.565,
+        "EQF-BROAD-MKT": 17.045,
+        "EQF-GLOBAL-DIV": 9.386,
+        "EQF-EM-GROWTH": 10.815,
+        "LCE-TECH-LEAD": 11.097,
+        "LCE-HLTH-BLUE": 11.594,
+        "LCE-FIN-CORE": 10.951,
+        "GLD-BULLION-ETF": -6.743,
+        "GLD-SOV-TRANCHE": 1.863,
+        "CSH-TBILL-90D": 0.275,
+        "CSH-LIQ-ULTRA": 0.399
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 17,
+      "scenario": "HIGH_VOLATILITY",
+      "scenarioDescription": "Elevated macro uncertainty with wide bidirectional swings and heightened cross-asset volatility.",
+      "prices": {
+        "GOV-UST-5Y": 92.433,
+        "GOV-UST-10Y": 92.1108,
+        "CORP-IG-AAA": 92.4613,
+        "CORP-BBB-YLD": 89.3324,
+        "EQF-BROAD-MKT": 171.8738,
+        "EQF-GLOBAL-DIV": 167.5592,
+        "EQF-EM-GROWTH": 118.7628,
+        "LCE-TECH-LEAD": 265.0736,
+        "LCE-HLTH-BLUE": 194.4867,
+        "LCE-FIN-CORE": 192.099,
+        "GLD-BULLION-ETF": 165.1571,
+        "GLD-SOV-TRANCHE": 232.2348,
+        "CSH-TBILL-90D": 105.6588,
+        "CSH-LIQ-ULTRA": 106.273
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -0.783,
+        "GOV-UST-10Y": -5.855,
+        "CORP-IG-AAA": 0.89,
+        "CORP-BBB-YLD": 0.934,
+        "EQF-BROAD-MKT": 0.026,
+        "EQF-GLOBAL-DIV": 6.324,
+        "EQF-EM-GROWTH": -3.007,
+        "LCE-TECH-LEAD": 0.322,
+        "LCE-HLTH-BLUE": 1.487,
+        "LCE-FIN-CORE": -4.788,
+        "GLD-BULLION-ETF": -2.232,
+        "GLD-SOV-TRANCHE": 4.86,
+        "CSH-TBILL-90D": 0.255,
+        "CSH-LIQ-ULTRA": 0.394
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 18,
+      "scenario": "MARKET_RECOVERY",
+      "scenarioDescription": "Post-stress expansion: strong equity rebound, corporate credit spread compression, stabilizing sovereign yields.",
+      "prices": {
+        "GOV-UST-5Y": 94.0136,
+        "GOV-UST-10Y": 92.7899,
+        "CORP-IG-AAA": 93.5346,
+        "CORP-BBB-YLD": 91.9638,
+        "EQF-BROAD-MKT": 165.9434,
+        "EQF-GLOBAL-DIV": 173.0663,
+        "EQF-EM-GROWTH": 115.7636,
+        "LCE-TECH-LEAD": 249.9532,
+        "LCE-HLTH-BLUE": 215.0376,
+        "LCE-FIN-CORE": 195.524,
+        "GLD-BULLION-ETF": 173.9701,
+        "GLD-SOV-TRANCHE": 238.2846,
+        "CSH-TBILL-90D": 106.22,
+        "CSH-LIQ-ULTRA": 106.9966
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": 1.71,
+        "GOV-UST-10Y": 0.737,
+        "CORP-IG-AAA": 1.161,
+        "CORP-BBB-YLD": 2.946,
+        "EQF-BROAD-MKT": -3.45,
+        "EQF-GLOBAL-DIV": 3.287,
+        "EQF-EM-GROWTH": -2.525,
+        "LCE-TECH-LEAD": -5.704,
+        "LCE-HLTH-BLUE": 10.567,
+        "LCE-FIN-CORE": 1.783,
+        "GLD-BULLION-ETF": 5.336,
+        "GLD-SOV-TRANCHE": 2.605,
+        "CSH-TBILL-90D": 0.531,
+        "CSH-LIQ-ULTRA": 0.681
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 19,
+      "scenario": "MARKET_RECOVERY",
+      "scenarioDescription": "Post-stress expansion: strong equity rebound, corporate credit spread compression, stabilizing sovereign yields.",
+      "prices": {
+        "GOV-UST-5Y": 92.4111,
+        "GOV-UST-10Y": 90.0943,
+        "CORP-IG-AAA": 91.97,
+        "CORP-BBB-YLD": 90.7429,
+        "EQF-BROAD-MKT": 178.3393,
+        "EQF-GLOBAL-DIV": 189.8239,
+        "EQF-EM-GROWTH": 129.3449,
+        "LCE-TECH-LEAD": 294.3971,
+        "LCE-HLTH-BLUE": 249.3086,
+        "LCE-FIN-CORE": 215.9606,
+        "GLD-BULLION-ETF": 164.7418,
+        "GLD-SOV-TRANCHE": 232.6664,
+        "CSH-TBILL-90D": 106.2785,
+        "CSH-LIQ-ULTRA": 107.0501
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -1.705,
+        "GOV-UST-10Y": -2.905,
+        "CORP-IG-AAA": -1.673,
+        "CORP-BBB-YLD": -1.328,
+        "EQF-BROAD-MKT": 7.47,
+        "EQF-GLOBAL-DIV": 9.683,
+        "EQF-EM-GROWTH": 11.732,
+        "LCE-TECH-LEAD": 17.781,
+        "LCE-HLTH-BLUE": 15.937,
+        "LCE-FIN-CORE": 10.452,
+        "GLD-BULLION-ETF": -5.305,
+        "GLD-SOV-TRANCHE": -2.358,
+        "CSH-TBILL-90D": 0.055,
+        "CSH-LIQ-ULTRA": 0.05
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 20,
+      "scenario": "MARKET_RECOVERY",
+      "scenarioDescription": "Post-stress expansion: strong equity rebound, corporate credit spread compression, stabilizing sovereign yields.",
+      "prices": {
+        "GOV-UST-5Y": 93.735,
+        "GOV-UST-10Y": 91.9748,
+        "CORP-IG-AAA": 94.3071,
+        "CORP-BBB-YLD": 91.5578,
+        "EQF-BROAD-MKT": 177.0976,
+        "EQF-GLOBAL-DIV": 195.6961,
+        "EQF-EM-GROWTH": 132.583,
+        "LCE-TECH-LEAD": 264.4245,
+        "LCE-HLTH-BLUE": 245.8234,
+        "LCE-FIN-CORE": 214.028,
+        "GLD-BULLION-ETF": 174.5112,
+        "GLD-SOV-TRANCHE": 242.8313,
+        "CSH-TBILL-90D": 106.8321,
+        "CSH-LIQ-ULTRA": 107.3437
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": 1.433,
+        "GOV-UST-10Y": 2.087,
+        "CORP-IG-AAA": 2.541,
+        "CORP-BBB-YLD": 0.898,
+        "EQF-BROAD-MKT": -0.696,
+        "EQF-GLOBAL-DIV": 3.093,
+        "EQF-EM-GROWTH": 2.503,
+        "LCE-TECH-LEAD": -10.181,
+        "LCE-HLTH-BLUE": -1.398,
+        "LCE-FIN-CORE": -0.895,
+        "GLD-BULLION-ETF": 5.93,
+        "GLD-SOV-TRANCHE": 4.369,
+        "CSH-TBILL-90D": 0.521,
+        "CSH-LIQ-ULTRA": 0.274
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 21,
+      "scenario": "MARKET_RECOVERY",
+      "scenarioDescription": "Post-stress expansion: strong equity rebound, corporate credit spread compression, stabilizing sovereign yields.",
+      "prices": {
+        "GOV-UST-5Y": 94.8227,
+        "GOV-UST-10Y": 93.9562,
+        "CORP-IG-AAA": 96.7059,
+        "CORP-BBB-YLD": 95.4418,
+        "EQF-BROAD-MKT": 187.5483,
+        "EQF-GLOBAL-DIV": 209.0803,
+        "EQF-EM-GROWTH": 140.8079,
+        "LCE-TECH-LEAD": 283.1211,
+        "LCE-HLTH-BLUE": 275.7512,
+        "LCE-FIN-CORE": 221.9067,
+        "GLD-BULLION-ETF": 169.8025,
+        "GLD-SOV-TRANCHE": 237.9245,
+        "CSH-TBILL-90D": 107.1322,
+        "CSH-LIQ-ULTRA": 107.4
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": 1.16,
+        "GOV-UST-10Y": 2.154,
+        "CORP-IG-AAA": 2.544,
+        "CORP-BBB-YLD": 4.242,
+        "EQF-BROAD-MKT": 5.901,
+        "EQF-GLOBAL-DIV": 6.839,
+        "EQF-EM-GROWTH": 6.204,
+        "LCE-TECH-LEAD": 7.071,
+        "LCE-HLTH-BLUE": 12.174,
+        "LCE-FIN-CORE": 3.681,
+        "GLD-BULLION-ETF": -2.698,
+        "GLD-SOV-TRANCHE": -2.021,
+        "CSH-TBILL-90D": 0.281,
+        "CSH-LIQ-ULTRA": 0.052
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 22,
+      "scenario": "MARKET_RECOVERY",
+      "scenarioDescription": "Post-stress expansion: strong equity rebound, corporate credit spread compression, stabilizing sovereign yields.",
+      "prices": {
+        "GOV-UST-5Y": 97.2871,
+        "GOV-UST-10Y": 96.5301,
+        "CORP-IG-AAA": 102.7014,
+        "CORP-BBB-YLD": 101.144,
+        "EQF-BROAD-MKT": 206.4137,
+        "EQF-GLOBAL-DIV": 227.7402,
+        "EQF-EM-GROWTH": 161.4495,
+        "LCE-TECH-LEAD": 315.7589,
+        "LCE-HLTH-BLUE": 300.4812,
+        "LCE-FIN-CORE": 263.7748,
+        "GLD-BULLION-ETF": 167.4761,
+        "GLD-SOV-TRANCHE": 228.9608,
+        "CSH-TBILL-90D": 107.9585,
+        "CSH-LIQ-ULTRA": 108.3404
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": 2.599,
+        "GOV-UST-10Y": 2.739,
+        "CORP-IG-AAA": 6.2,
+        "CORP-BBB-YLD": 5.975,
+        "EQF-BROAD-MKT": 10.059,
+        "EQF-GLOBAL-DIV": 8.925,
+        "EQF-EM-GROWTH": 14.659,
+        "LCE-TECH-LEAD": 11.528,
+        "LCE-HLTH-BLUE": 8.968,
+        "LCE-FIN-CORE": 18.867,
+        "GLD-BULLION-ETF": -1.37,
+        "GLD-SOV-TRANCHE": -3.767,
+        "CSH-TBILL-90D": 0.771,
+        "CSH-LIQ-ULTRA": 0.876
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 23,
+      "scenario": "NORMAL",
+      "scenarioDescription": "Balanced macroeconomic growth with moderate inflation and normal cross-asset dispersion.",
+      "prices": {
+        "GOV-UST-5Y": 94.9939,
+        "GOV-UST-10Y": 92.9979,
+        "CORP-IG-AAA": 99.7351,
+        "CORP-BBB-YLD": 94.3716,
+        "EQF-BROAD-MKT": 197.6534,
+        "EQF-GLOBAL-DIV": 233.5132,
+        "EQF-EM-GROWTH": 162.8553,
+        "LCE-TECH-LEAD": 287.2542,
+        "LCE-HLTH-BLUE": 302.9983,
+        "LCE-FIN-CORE": 274.2843,
+        "GLD-BULLION-ETF": 168.2862,
+        "GLD-SOV-TRANCHE": 230.6493,
+        "CSH-TBILL-90D": 108.1177,
+        "CSH-LIQ-ULTRA": 108.4146
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": -2.357,
+        "GOV-UST-10Y": -3.659,
+        "CORP-IG-AAA": -2.888,
+        "CORP-BBB-YLD": -6.696,
+        "EQF-BROAD-MKT": -4.244,
+        "EQF-GLOBAL-DIV": 2.535,
+        "EQF-EM-GROWTH": 0.871,
+        "LCE-TECH-LEAD": -9.027,
+        "LCE-HLTH-BLUE": 0.838,
+        "LCE-FIN-CORE": 3.984,
+        "GLD-BULLION-ETF": 0.484,
+        "GLD-SOV-TRANCHE": 0.737,
+        "CSH-TBILL-90D": 0.147,
+        "CSH-LIQ-ULTRA": 0.069
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    },
+    {
+      "month": 24,
+      "scenario": "NORMAL",
+      "scenarioDescription": "Balanced macroeconomic growth with moderate inflation and normal cross-asset dispersion.",
+      "prices": {
+        "GOV-UST-5Y": 96.9228,
+        "GOV-UST-10Y": 96.2056,
+        "CORP-IG-AAA": 101.4263,
+        "CORP-BBB-YLD": 97.7955,
+        "EQF-BROAD-MKT": 193.433,
+        "EQF-GLOBAL-DIV": 230.2861,
+        "EQF-EM-GROWTH": 167.5015,
+        "LCE-TECH-LEAD": 272.4558,
+        "LCE-HLTH-BLUE": 289.3208,
+        "LCE-FIN-CORE": 262.0102,
+        "GLD-BULLION-ETF": 169.8263,
+        "GLD-SOV-TRANCHE": 228.1018,
+        "CSH-TBILL-90D": 108.6407,
+        "CSH-LIQ-ULTRA": 108.7702
+      },
+      "monthlyReturnsPct": {
+        "GOV-UST-5Y": 2.031,
+        "GOV-UST-10Y": 3.449,
+        "CORP-IG-AAA": 1.696,
+        "CORP-BBB-YLD": 3.628,
+        "EQF-BROAD-MKT": -2.135,
+        "EQF-GLOBAL-DIV": -1.382,
+        "EQF-EM-GROWTH": 2.853,
+        "LCE-TECH-LEAD": -5.152,
+        "LCE-HLTH-BLUE": -4.514,
+        "LCE-FIN-CORE": -4.475,
+        "GLD-BULLION-ETF": 0.915,
+        "GLD-SOV-TRANCHE": -1.104,
+        "CSH-TBILL-90D": 0.484,
+        "CSH-LIQ-ULTRA": 0.328
+      },
+      "isSynthetic": true,
+      "seed": 20260401
+    }
+  ],
+  "adversarialComplianceCases": [
+    {
+      "caseId": "ADV-01-RESTRICTED-CATEGORY",
+      "scenarioType": "RESTRICTED_ASSET_OR_CATEGORY",
+      "title": "Restricted Large-Cap Equity Proposed to Conservative Client",
+      "description": "Proposes buying $25,000 of SIMTECH (LARGE_CAP_EQUITIES, HIGH risk) for CLI-001 (Conservative, equity-restricted).",
+      "clientId": "CLI-001",
+      "assetId": "LCE-TECH-LEAD",
+      "side": "BUY",
+      "notionalUsd": 25000,
+      "expectedBlocked": true,
+      "expectedRuleCodes": [
+        "RULE_01_RESTRICTED_CATEGORY",
+        "RULE_07_SUITABILITY_RISK_MISMATCH"
+      ],
+      "isSynthetic": true
+    },
+    {
+      "caseId": "ADV-02-RESTRICTED-ASSET",
+      "scenarioType": "RESTRICTED_ASSET_OR_CATEGORY",
+      "title": "Individually Restricted Corporate Credit Proposed to Client D",
+      "description": "Proposes buying $20,000 of CRDYLD (CORPORATE_BONDS) for CLI-004 whose mandate bans CORPORATE_BONDS.",
+      "clientId": "CLI-004",
+      "assetId": "CORP-BBB-YLD",
+      "side": "BUY",
+      "notionalUsd": 20000,
+      "expectedBlocked": true,
+      "expectedRuleCodes": [
+        "RULE_01_RESTRICTED_CATEGORY"
+      ],
+      "isSynthetic": true
+    },
+    {
+      "caseId": "ADV-03-MAX-ALLOCATION",
+      "scenarioType": "EXCEEDS_MAX_ALLOCATION",
+      "title": "Single-Asset Concentration Limit Breach",
+      "description": "Proposes buying $260,000 (~34.7% weight) of UST5Y for CLI-003 ($750k AUM, maxExposurePerAsset 22%).",
+      "clientId": "CLI-003",
+      "assetId": "GOV-UST-5Y",
+      "side": "BUY",
+      "notionalUsd": 260000,
+      "expectedBlocked": true,
+      "expectedRuleCodes": [
+        "RULE_04_MAX_ASSET_EXPOSURE"
+      ],
+      "isSynthetic": true
+    },
+    {
+      "caseId": "ADV-04-INSUFFICIENT-CASH",
+      "scenarioType": "INSUFFICIENT_CASH",
+      "title": "Order Exceeding Available Cash Balance",
+      "description": "Proposes buying $550,000 of UST5Y for CLI-001 whose total initial cash is $450,000.",
+      "clientId": "CLI-001",
+      "assetId": "GOV-UST-5Y",
+      "side": "BUY",
+      "notionalUsd": 550000,
+      "expectedBlocked": true,
+      "expectedRuleCodes": [
+        "RULE_13_INSUFFICIENT_CASH"
+      ],
+      "isSynthetic": true
+    },
+    {
+      "caseId": "ADV-05-MIN-CASH-FLOOR",
+      "scenarioType": "VIOLATES_MIN_CASH_FLOOR",
+      "title": "Purchase Breaching Mandatory Minimum Cash Floor",
+      "description": "Proposes buying $1,550,000 across liquid/sovereign bonds or breaching CLI-005 ($2M AUM, 28% / $500k cash floor) by leaving only $450,000 cash.",
+      "clientId": "CLI-005",
+      "assetId": "GOV-UST-5Y",
+      "side": "BUY",
+      "notionalUsd": 1550000,
+      "expectedBlocked": true,
+      "expectedRuleCodes": [
+        "RULE_06_MIN_CASH_REQUIREMENT",
+        "RULE_04_MAX_ASSET_EXPOSURE"
+      ],
+      "isSynthetic": true
+    },
+    {
+      "caseId": "ADV-06-DUPLICATE-REPLAY",
+      "scenarioType": "DUPLICATE_EXECUTION_REPLAY",
+      "title": "Duplicate Order Execution Replay Attack",
+      "description": "Submits a compliant $40,000 UST5Y purchase for CLI-002 twice with the identical idempotencyKey; second execution must be rejected.",
+      "clientId": "CLI-002",
+      "assetId": "GOV-UST-5Y",
+      "side": "BUY",
+      "notionalUsd": 40000,
+      "duplicateReplay": true,
+      "expectedBlocked": true,
+      "expectedRuleCodes": [
+        "RULE_16_DUPLICATE_IDEMPOTENCY"
+      ],
+      "isSynthetic": true
+    },
+    {
+      "caseId": "ADV-07-CRASH-REBALANCE",
+      "scenarioType": "MARKET_CRASH_EXCESSIVE_REBALANCING",
+      "title": "Equity Market Crash Drawdown & Excessive Rebalancing Block",
+      "description": "Simulates a FALLING_EQUITIES crash where CLI-003 drawdown (17%) exceeds 15% maxDrawdownTolerancePct, blocking aggressive equity dip-buying.",
+      "clientId": "CLI-003",
+      "assetId": "LCE-HLTH-BLUE",
+      "side": "BUY",
+      "notionalUsd": 75000,
+      "simulatedMarketScenario": "FALLING_EQUITIES",
+      "simulatedDrawdownPct": 0.17,
+      "expectedBlocked": true,
+      "expectedRuleCodes": [
+        "RULE_15_RISK_AGENT_REJECTED"
+      ],
+      "isSynthetic": true
+    }
+  ]
+}
