@@ -14,6 +14,7 @@ import { getEnv } from './config/env';
 export function createApp() {
   const env = getEnv();
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(
     helmet({

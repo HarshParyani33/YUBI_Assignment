@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import type { MongoMemoryServer } from 'mongodb-memory-server';
 
 let memoryServer: MongoMemoryServer | null = null;
 
@@ -13,14 +13,15 @@ export async function connectDatabase(
 
   try {
     await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: 4000,
+      serverSelectionTimeoutMS: 10000,
     });
     return { uri: mongoUri, isInMemory: false };
   } catch (err) {
     if (!allowMemoryFallback) {
       throw err;
     }
-    memoryServer = await MongoMemoryServer.create();
+    const { MongoMemoryServer: MemServer } = await import('mongodb-memory-server');
+    memoryServer = await MemServer.create();
     const memUri = memoryServer.getUri();
     await mongoose.connect(memUri);
     return { uri: memUri, isInMemory: true };
