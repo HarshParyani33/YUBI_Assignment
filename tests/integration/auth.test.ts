@@ -28,24 +28,24 @@ describe('JWT Authentication, Cookie Session, Token Expiration & User Isolation'
   it('Registers a new user, hashes password with bcrypt, and rejects duplicate email', async () => {
     const reg = await request(app).post('/api/auth/register').send({
       fullName: 'Priya Nair',
-      email: 'priya@portfopilot.app',
+      email: 'priya@vyse.app',
       password: 'StrongPassword#2026',
       confirmPassword: 'StrongPassword#2026',
     });
 
     expect(reg.status).toBe(201);
-    expect(reg.body.user.email).toBe('priya@portfopilot.app');
+    expect(reg.body.user.email).toBe('priya@vyse.app');
     expect(reg.body.user.passwordHash).toBeUndefined();
     expect(reg.body.accessToken).toBeTruthy();
 
-    const stored = await UserModel.findOne({ email: 'priya@portfopilot.app' }).lean();
+    const stored = await UserModel.findOne({ email: 'priya@vyse.app' }).lean();
     expect(stored?.passwordHash).toBeTruthy();
     expect(stored?.passwordHash).not.toBe('StrongPassword#2026');
     expect(stored?.passwordHash.startsWith('$2')).toBe(true);
 
     const dup = await request(app).post('/api/auth/register').send({
       fullName: 'Priya Duplicate',
-      email: 'priya@portfopilot.app',
+      email: 'priya@vyse.app',
       password: 'StrongPassword#2026',
       confirmPassword: 'StrongPassword#2026',
     });
@@ -55,20 +55,20 @@ describe('JWT Authentication, Cookie Session, Token Expiration & User Isolation'
   it('Rejects invalid credentials and supports valid login + demo login + logout', async () => {
     await request(app).post('/api/auth/register').send({
       fullName: 'Rohan Sharma',
-      email: 'rohan@portfopilot.app',
+      email: 'rohan@vyse.app',
       password: 'Password#1234',
       confirmPassword: 'Password#1234',
     });
 
     const bad = await request(app).post('/api/auth/login').send({
-      email: 'rohan@portfopilot.app',
+      email: 'rohan@vyse.app',
       password: 'WrongPassword',
     });
     expect(bad.status).toBe(401);
 
     const agent = request.agent(app);
     const ok = await agent.post('/api/auth/login').send({
-      email: 'rohan@portfopilot.app',
+      email: 'rohan@vyse.app',
       password: 'Password#1234',
     });
     expect(ok.status).toBe(200);
@@ -84,7 +84,7 @@ describe('JWT Authentication, Cookie Session, Token Expiration & User Isolation'
     const sess = await agent.get('/api/auth/session');
     expect(sess.status).toBe(200);
     expect(sess.body.authenticated).toBe(true);
-    expect(sess.body.user.email).toBe('rohan@portfopilot.app');
+    expect(sess.body.user.email).toBe('rohan@vyse.app');
 
     // Logout revokes refresh token
     const out = await agent.post('/api/auth/logout').send({});
@@ -96,7 +96,7 @@ describe('JWT Authentication, Cookie Session, Token Expiration & User Isolation'
     // Demo login works
     const demo = await request(app).post('/api/auth/demo').send({});
     expect(demo.status).toBe(200);
-    expect(demo.body.user.email).toBe('demo@portfopilot.app');
+    expect(demo.body.user.email).toBe('demo@vyse.app');
     expect(demo.body.user.role).toBe('DEMO');
   });
 
@@ -120,13 +120,13 @@ describe('JWT Authentication, Cookie Session, Token Expiration & User Isolation'
   it('Enforces strict user data isolation across private workspace notes', async () => {
     const u1 = await request(app).post('/api/auth/register').send({
       fullName: 'User One',
-      email: 'user1@portfopilot.app',
+      email: 'user1@vyse.app',
       password: 'Password#1111',
       confirmPassword: 'Password#1111',
     });
     const u2 = await request(app).post('/api/auth/register').send({
       fullName: 'User Two',
-      email: 'user2@portfopilot.app',
+      email: 'user2@vyse.app',
       password: 'Password#2222',
       confirmPassword: 'Password#2222',
     });

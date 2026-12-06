@@ -39,7 +39,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setAccessToken(token ?? null);
       if (nextUser?.themePreference) {
         // Respect explicit local storage if user already toggled locally before login, else use account preference
-        const hasLocal = localStorage.getItem('portfopilot_theme');
+        const hasLocal =
+          localStorage.getItem('vyse_theme') || localStorage.getItem('portfopilot_theme');
         if (!hasLocal) setTheme(nextUser.themePreference);
       }
     },

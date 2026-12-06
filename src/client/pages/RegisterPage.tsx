@@ -39,7 +39,7 @@ export const RegisterPage: React.FC = () => {
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-canvas)' }}>
       <header className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
         <Link to="/" className="inline-flex items-center gap-2 text-[14px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
-          <ArrowLeft className="w-4 h-4" /> Back to PortfoPilot
+          <ArrowLeft className="w-4 h-4" /> Back to VYSE
         </Link>
         <ThemeSwitcher compact />
       </header>
@@ -58,7 +58,7 @@ export const RegisterPage: React.FC = () => {
               >
                 <Activity className="w-5 h-5" />
               </div>
-              <span className="text-[18px] font-bold">PortfoPilot</span>
+              <span className="text-[18px] font-bold">VYSE</span>
             </div>
             <h1 className="text-[26px] font-bold tracking-tight pt-2">Create analyst account</h1>
             <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>

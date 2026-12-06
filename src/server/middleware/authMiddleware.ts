@@ -14,7 +14,7 @@ export function requireAuth(req: AuthenticatedRequest, res: Response, next: Next
   if (!token) {
     res.status(401).json({
       error: 'UNAUTHORIZED',
-      message: 'Authentication required. Please sign in to access PortfoPilot.',
+      message: 'Authentication required. Please sign in to access VYSE.',
     });
     return;
   }

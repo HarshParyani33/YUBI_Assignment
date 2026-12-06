@@ -45,7 +45,7 @@ apiRouter.get('/health', async (_req, res, next) => {
 // Public non-sensitive overview for the landing page
 apiRouter.get('/public/overview', (_req, res) => {
   res.json({
-    product: 'PortfoPilot',
+    product: 'VYSE',
     isSimulated: true,
     clientsCount: 50,
     horizonMonths: 24,

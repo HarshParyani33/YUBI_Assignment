@@ -27,7 +27,8 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-const STORAGE_KEY = 'portfopilot_theme';
+const STORAGE_KEY = 'vyse_theme';
+const LEGACY_STORAGE_KEY = 'portfopilot_theme';
 
 function resolveTheme(pref: ThemePreference): ResolvedTheme {
   if (pref === 'system') {
@@ -42,7 +43,8 @@ function resolveTheme(pref: ThemePreference): ResolvedTheme {
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [preference, setPreference] = useState<ThemePreference>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved =
+        localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
       if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
     } catch {}
     return 'light';

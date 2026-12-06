@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 const SHOT_DIR = path.resolve(process.cwd(), 'artifacts', 'screenshots');
 fs.mkdirSync(SHOT_DIR, { recursive: true });
 
-test('PortfoPilot full redesign E2E: public landing, auth, all 11 workspace views, light/dark modes, and responsive screenshots', async ({
+test('VYSE full E2E: public landing, auth, all workspace views, light/dark modes, and responsive screenshots', async ({
   page,
 }) => {
   const consoleErrors: string[] = [];
@@ -19,6 +19,7 @@ test('PortfoPilot full redesign E2E: public landing, auth, all 11 workspace view
 
   // 1. Public Landing Page accessible without login (default light mode)
   await page.goto('/');
+  await expect(page).toHaveTitle(/VYSE — Multi-Agent Portfolio Management/);
   await expect(
     page.getByText('Smarter Portfolio Management. Stronger Financial Discipline.')
   ).toBeVisible();
@@ -38,13 +39,14 @@ test('PortfoPilot full redesign E2E: public landing, auth, all 11 workspace view
 
   // Demo login flow
   await page.goto('/login');
-  await page.getByRole('button', { name: 'Try Demo Account' }).click();
+  await page.getByRole('button', { name: 'Try VYSE Demo Account' }).click();
   await expect(page).toHaveURL(/\/app/);
+  await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible();
+  await expect(page.getByText('VYSE Demo', { exact: true })).toBeVisible();
   const cookiesAfterDemo = await page.context().cookies();
   console.log('[E2E cookies after demo]', cookiesAfterDemo.map((c) => ({ name: c.name, path: c.path, secure: c.secure })));
 
-  // 2. Executive Dashboard + run 3 simulation months for live populated charts/tables
-  await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible();
+  // 2. Executive Dashboard + run 1 simulation month for live populated charts/tables
   await page.getByRole('button', { name: 'Advance +1 Month' }).click();
   await expect(page.getByText('Month 1 / 24')).toBeVisible();
   await page.screenshot({ path: path.join(SHOT_DIR, '04-dashboard-light-1440.png'), fullPage: true });

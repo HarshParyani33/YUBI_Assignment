@@ -1,4 +1,4 @@
-# Compliance Rules & Enforcement — PortfoPilot
+# Compliance Rules & Enforcement — VYSE
 
 Core Architectural Invariant:
 

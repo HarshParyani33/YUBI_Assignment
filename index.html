@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PortfoPilot — Autonomous Portfolio Management & Compliance</title>
+    <title>VYSE — Multi-Agent Portfolio Management</title>
+    <meta
+      name="description"
+      content="VYSE — Multi-Agent Portfolio Management System for the Yubi Engineering Campus Challenge (Problem Statement 5)."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,7 +17,10 @@
     <script>
       (function () {
         try {
-          var pref = localStorage.getItem('portfopilot_theme') || 'light';
+          var pref =
+            localStorage.getItem('vyse_theme') ||
+            localStorage.getItem('portfopilot_theme') ||
+            'light';
           var resolved =
             pref === 'system'
               ? window.matchMedia('(prefers-color-scheme: dark)').matches

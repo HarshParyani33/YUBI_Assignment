@@ -1,6 +1,6 @@
-# Multi-Agent System Design — PortfoPilot
+# Multi-Agent System Design — VYSE
 
-PortfoPilot implements six modular, deterministic TypeScript agents communicating via strongly-typed DTOs defined in `src/shared/types.ts`. No LLM is placed in the financial calculation or compliance decision path.
+VYSE implements six modular, deterministic TypeScript agents communicating via strongly-typed DTOs defined in `src/shared/types.ts`. No LLM is placed in the financial calculation or compliance decision path.
 
 | Agent | Module | Inputs | Outputs | Deterministic Responsibility |
 |---|---|---|---|---|

@@ -232,7 +232,7 @@ export class SyntheticFinancialDataGenerator {
 
     return {
       metadata: {
-        datasetName: 'PortfoPilot Synthetic Portfolio Management Dataset',
+        datasetName: 'VYSE Synthetic Portfolio Management Dataset',
         version: '1.0.0',
         seed,
         isSynthetic: true,

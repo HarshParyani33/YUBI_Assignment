@@ -49,7 +49,7 @@ export const LoginPage: React.FC = () => {
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-canvas)' }}>
       <header className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
         <Link to="/" className="inline-flex items-center gap-2 text-[14px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
-          <ArrowLeft className="w-4 h-4" /> Back to PortfoPilot
+          <ArrowLeft className="w-4 h-4" /> Back to VYSE
         </Link>
         <ThemeSwitcher compact />
       </header>
@@ -68,7 +68,7 @@ export const LoginPage: React.FC = () => {
               >
                 <Activity className="w-5 h-5" />
               </div>
-              <span className="text-[18px] font-bold">PortfoPilot</span>
+              <span className="text-[18px] font-bold">VYSE</span>
             </div>
             <h1 className="text-[26px] font-bold tracking-tight pt-2">Sign in to workspace</h1>
             <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>
@@ -84,7 +84,7 @@ export const LoginPage: React.FC = () => {
               type="email"
               required
               autoComplete="email"
-              placeholder="analyst@portfopilot.app"
+              placeholder="analyst@vyse.app"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -157,15 +157,15 @@ export const LoginPage: React.FC = () => {
               onClick={handleDemoLogin}
             >
               <Sparkles className="w-4 h-4" />
-              Try Demo Account
+              Try VYSE Demo Account
             </Button>
             <p className="text-[12px] text-center" style={{ color: 'var(--text-secondary)' }}>
-              Demonstration-only role with access to synthetic 50-client simulation data.
+              VYSE Demo — demonstration-only role with access to synthetic 50-client simulation data.
             </p>
           </div>
 
           <div className="text-center text-[14px]" style={{ color: 'var(--text-secondary)' }}>
-            New to PortfoPilot?{' '}
+            New to VYSE?{' '}
             <Link to="/register" className="font-semibold hover:underline" style={{ color: 'var(--accent-primary)' }}>
               Create an account
             </Link>

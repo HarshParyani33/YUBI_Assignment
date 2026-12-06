@@ -49,13 +49,21 @@ export class AuthService {
   async ensureDemoUserSeeded() {
     const env = getEnv();
     const email = env.DEMO_USER_EMAIL.toLowerCase();
-    const existing = await UserModel.findOne({ email }).lean();
-    if (existing) return sanitizeUser(existing);
+    const existing = await UserModel.findOne({
+      $or: [{ email }, { userId: 'USR-DEMO-001' }],
+    });
+    if (existing) {
+      if (existing.fullName === 'PortfoPilot Demo Portfolio Manager') {
+        existing.fullName = 'VYSE Demo Portfolio Manager';
+        await existing.save();
+      }
+      return sanitizeUser(existing.toObject());
+    }
 
     const passwordHash = await bcrypt.hash(env.DEMO_USER_PASSWORD, 10);
     const created = await UserModel.create({
       userId: 'USR-DEMO-001',
-      fullName: 'PortfoPilot Demo Portfolio Manager',
+      fullName: 'VYSE Demo Portfolio Manager',
       email,
       passwordHash,
       role: 'DEMO',

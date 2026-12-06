@@ -66,7 +66,7 @@ export class AnalyticsService {
     // 60/40 Benchmark comparison computed from simulated Equity & Sovereign Bond indices
     const eqAsset = assets.find((a) => a.assetId === 'EQF-BROAD-MKT');
     const bondAsset = assets.find((a) => a.assetId === 'GOV-UST-5Y');
-    const benchmarkSeries: { month: number; portfoPilotReturnPct: number; benchmark6040ReturnPct: number }[] = [];
+    const benchmarkSeries: { month: number; vyseReturnPct: number; benchmark6040ReturnPct: number }[] = [];
 
     if (eqAsset && bondAsset) {
       let benchIdx = 100;
@@ -78,10 +78,10 @@ export class AnalyticsService {
           const bR = bPt ? bPt.returnPct / 100 : 0;
           benchIdx = benchIdx * (1 + 0.6 * eqR + 0.4 * bR);
         }
-        const ppRet = initialAum > 0 ? ((aumSeries[m].totalAum - initialAum) / initialAum) * 100 : 0;
+        const vyseRet = initialAum > 0 ? ((aumSeries[m].totalAum - initialAum) / initialAum) * 100 : 0;
         benchmarkSeries.push({
           month: m,
-          portfoPilotReturnPct: Number(ppRet.toFixed(2)),
+          vyseReturnPct: Number(vyseRet.toFixed(2)),
           benchmark6040ReturnPct: Number((benchIdx - 100).toFixed(2)),
         });
       }

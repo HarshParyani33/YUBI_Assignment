@@ -142,7 +142,7 @@ export const LandingPage: React.FC = () => {
               <Activity className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-[16px] font-bold tracking-tight">PortfoPilot</div>
+              <div className="text-[16px] font-bold tracking-tight">VYSE</div>
               <div className="text-[11px] font-medium" style={{ color: 'var(--text-secondary)' }}>
                 Autonomous Portfolio Platform
               </div>
@@ -191,7 +191,7 @@ export const LandingPage: React.FC = () => {
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Button size="lg" onClick={handleExploreDemo} disabled={demoBusy}>
-                  {demoBusy ? 'Opening Demo...' : 'Explore PortfoPilot'}
+                  {demoBusy ? 'Opening Demo...' : 'Explore VYSE'}
                   <ArrowRight className="w-4 h-4" />
                 </Button>
                 <a href="#how-it-works">
@@ -346,7 +346,7 @@ export const LandingPage: React.FC = () => {
               </h2>
               <p className="text-[15px] mt-2" style={{ color: 'var(--text-secondary)' }}>
                 Every customer enters with a different horizon, capital reserve, drawdown tolerance,
-                and category restrictions. PortfoPilot stores and enforces each client’s mandate independently.
+                and category restrictions. VYSE stores and enforces each client’s mandate independently.
               </p>
             </div>
 
@@ -391,12 +391,12 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        {/* SECTION 4 — HOW PORTFOPILOT WORKS */}
+        {/* SECTION 4 — HOW VYSE WORKS */}
         <section id="how-it-works" className="py-14 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="max-w-2xl">
               <h2 className="text-[24px] sm:text-[28px] font-bold tracking-tight">
-                How PortfoPilot Works End-to-End
+                How VYSE Works End-to-End
               </h2>
               <p className="text-[15px] mt-2" style={{ color: 'var(--text-secondary)' }}>
                 Every portfolio adjustment moves through an auditable eight-stage pipeline before a
@@ -468,7 +468,7 @@ export const LandingPage: React.FC = () => {
                 Pre-Trade Compliance Firewall: Zero Executed Breaches
               </h2>
               <p className="text-[15px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                PortfoPilot distinguishes sharply between a <strong>rejected violation attempt</strong>{' '}
+                VYSE distinguishes sharply between a <strong>rejected violation attempt</strong>{' '}
                 (a proposed order caught and blocked before execution) and an{' '}
                 <strong>executed compliance breach</strong> (an unauthorized order reaching a client ledger).
               </p>
@@ -616,7 +616,7 @@ export const LandingPage: React.FC = () => {
       <footer className="border-t py-10" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-[14px]">
           <div className="space-y-2">
-            <div className="font-bold text-[16px]">PortfoPilot</div>
+            <div className="font-bold text-[16px]">VYSE</div>
             <p style={{ color: 'var(--text-secondary)' }}>
               Autonomous Multi-Agent Portfolio Management System built for Yubi Problem Statement 5.
             </p>

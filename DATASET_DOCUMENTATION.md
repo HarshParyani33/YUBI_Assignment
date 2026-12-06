@@ -4,7 +4,7 @@
 
 ## 1. Overview
 
-`SyntheticFinancialDataGenerator` ([syntheticDatasetGenerator.ts](file:///h:/YUBI/src/server/modules/dataGenerator/syntheticDatasetGenerator.ts)) produces a unified, self-consistent financial world for PortfoPilot:
+`SyntheticFinancialDataGenerator` ([syntheticDatasetGenerator.ts](./src/server/modules/dataGenerator/syntheticDatasetGenerator.ts)) produces a unified, self-consistent financial world for VYSE:
 
 - **50 Distinct Client Accounts:** Covers canonical archetypes `Client A` (Conservative), `Client B` (Aggressive), `Client C` (Balanced), `Client D` (Category-Restricted), and `Client E` (High Cash Reserve) plus 45 diverse combinations spanning AUM (`$75,000`–`$4,800,000`), risk tolerances, horizons, category/asset bans, exposure caps, cash floors, drawdown limits, and rebalancing cadences.
 - **14 Simulated Instruments Across 6 Categories:** Government Bonds (`UST5Y`, `UST10Y`), Corporate Bonds (`IGCORP`, `CRDYLD`), Equity Funds (`BROADEQ`, `GLBDIV`, `EMGRW`), Large-Cap Equities (`SIMTECH`, `SIMHLTH`, `SIMFIN`), Gold (`SIMGLD`, `SOVGLD`), and Cash Equivalents (`TBILL90`, `LIQPLUS`).

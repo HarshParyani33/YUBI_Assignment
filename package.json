@@ -1,7 +1,7 @@
 {
-  "name": "portfopilot",
+  "name": "vyse",
   "version": "1.0.0",
-  "description": "PortfoPilot - Autonomous Multi-Agent Portfolio Management Simulator (Yubi Problem Statement 5)",
+  "description": "VYSE — Multi-Agent Portfolio Management System (Yubi Engineering Campus Challenge — Problem Statement 5)",
   "private": true,
   "scripts": {
     "dev": "concurrently -n API,WEB -c cyan,green \"npm run dev:server\" \"npm run dev:client\"",

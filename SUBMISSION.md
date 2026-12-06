@@ -1,39 +1,102 @@
-# PortfoPilot — Yubi Problem Statement 5 Submission
+# VYSE — Multi-Agent Portfolio Management System
+
+**Yubi Engineering Campus Challenge — Problem Statement 5**
+
+> **Simulation Disclaimer:** All market returns, asset prices, client mandates, portfolios, and performance metrics in VYSE are synthetically generated from deterministic PRNG seed `20260401` and do not represent live financial market feeds or investment advice.
+
+---
 
 ## 1. Problem Definition
-Problem Statement 5 requires engineering a multi-agent system for continuous asset management across **50 distinct client accounts** over a **24-month simulated horizon** with **zero compliance breaches or unsuitable trades**. Every client holds distinct initial capital (\$75k–\$4.8M), goals, risk tolerances, horizon, category/asset restrictions, concentration caps, and minimum cash requirements. Compliance must be enforced structurally at the execution boundary rather than reported cosmetically.
 
-## 2. Solution Approach with Use Case
-PortfoPilot separates intelligence from enforcement across six deterministic TypeScript agents (`ClientProfiling`, `MarketAnalysis`, `PortfolioManager`, `RiskManagement`, `Compliance`, `Execution`). A canonical conservative retiree (`CLI-001`, equity-restricted, 15% cash floor) and an aggressive investor (`CLI-002`) share the same 14-asset simulated universe across five macro regimes (`NORMAL`, `RISING_RATES`, `FALLING_EQUITIES`, `HIGH_VOLATILITY`, `MARKET_RECOVERY`). When opportunistic or rebalancing proposals target restricted equities or violate cash floors, Risk and Compliance deterministically block them and log violation attempts while Execution processes only cryptographically/DB-verified `APPROVED` orders.
+Problem Statement 5 requires designing and implementing an autonomous multi-agent asset management system across **50 distinct client accounts** over a **simulated 24-month investment horizon** with **zero executed compliance breaches** and **zero unsuitable executed trades**. Each client has individualized capital (`$75,000`–`$4,800,000`), financial goals, risk tolerances, investment horizons, permitted/restricted categories and assets, single-asset and category concentration caps, and minimum cash requirements. Policy enforcement must be structural at execution time rather than cosmetic reporting.
 
-## 3. User Interface Design
-Built with React, Vite, TypeScript, Tailwind CSS, Recharts, and React Router in a dark-navy institutional palette, PortfoPilot provides eight live pages: Executive Dashboard, 50-Client Directory, Client Portfolio Details (with an interactive Ad-Hoc Compliance Gate Probe), Portfolio Allocation, Multi-Agent Activity Centre, Compliance Centre (separating rejected attempts from executed breaches), Simulation Control Centre (start/pause/resume/step/reset), and Performance Analytics (Sharpe, max drawdown, 60/40 benchmark, Baseline vs. MVO backtest).
+---
 
-## 4. System Architecture and Technical Approach
-- **Stack:** MERN + TypeScript (`Node.js`, `Express`, `Zod`, `Mongoose`, `MongoDB`, `decimal.js`).
-- **Financial Precision:** All monetary, unit, fee, and NAV math uses `decimal.js` (`precision: 28`, `ROUND_HALF_UP` money, `ROUND_HALF_DOWN` units).
-- **Allocation:** Implements a Baseline strategic risk-tier allocator and an improved **Exposure-Constrained Mean-Variance Optimizer (MVO)** using Ledoit-Wolf shrinkage covariance and iterative water-filling projection onto box, category, and cash constraints.
-- **Reproducibility:** Deterministic `Mulberry32` + Box-Muller PRNG (`SeededRNG`) keyed per `(seed, month)` with Cholesky-correlated asset category shocks.
+## 2. Proposed Solution
 
-## 5. Invariants, Concurrency and Edge Conditions
-Core invariant: `EXECUTED_COMPLIANCE_BREACHES = 0` and `UNSUITABLE_EXECUTED_TRADES = 0`.
-- **Pre-Trade Gate:** `ExecutionAgent` refuses any trade lacking an unconsumed `APPROVED` `ComplianceApproval` document matching `proposalId`, `idempotencyKey`, `clientId`, and `policyVersion`.
-- **Concurrency & Idempotency:** Unique MongoDB indexes on `idempotencyKey`, `proposalId`, and `transactionId` pair with atomic `findOneAndUpdate(..., { status: 'APPROVED' } -> 'CONSUMED')` and optimistic `version` locking on `PortfolioModel` so simultaneous identical or competing orders cannot double-execute or overdraw cash.
-- **Isolation:** Every portfolio, approval, violation attempt, and transaction is strictly keyed by `clientId`; post-month audits reconcile cash to the cent and units to 6 decimals against transaction history.
+VYSE separates quantitative portfolio proposal generation from pre-trade risk assessment, deterministic compliance verification, and atomic order execution. Across six specialized TypeScript agents communicating via strongly typed contracts (`src/shared/types.ts`), no proposed order can mutate holdings or cash without first passing `RiskManagementAgent` and receiving a persisted, unconsumed `APPROVED` `ComplianceApproval` token from `ComplianceAgent`.
 
-## 6. Empirical Benchmarks and Performance Metrics
-Measured on Windows 11 (`AMD Ryzen 5 5500U`, 12 logical CPUs, Node `v24.11.1`, `MongoMemoryServer`, seed `20260401`, 50 clients × 24 months = 1,200 evaluations):
-- **Total 24M Simulation Time:** `18,840.52 ms` (`784.92 ms/month` avg, `15.70 ms/client`, p50 `711 ms`, p95 `1,305 ms`, p99 `2,201 ms`, throughput `63.7 client-months/s`).
-- **Compliance Verification:** `4,157` checks, `4,082` executed, `75` blocked attempts, **`0` executed breaches**, **`0` unsuitable trades**.
-- **Strategy Comparison (24M):** Baseline returned `+24.53%` (Vol `7.85%`, MaxDD `-4.17%`, Sharpe `0.967`) vs. MVO `+21.27%` (Vol `6.07%`, MaxDD `-3.66%`, Sharpe `1.009`).
-- **Automated Tests:** 25/25 Vitest tests (unit, `fast-check` property-based, compliance, concurrency, Supertest API, 24M reconciliation) + Playwright E2E passed.
+---
 
-## 7. Trade-Off Analysis and Scalability Limits
-Batching monthly `ExecutionAgent` persistence (`bulkWrite`/`insertMany`) cut 24-month simulation latency from >75s (N+1 roundtrips) to `18.8s`, at the cost of holding a single-flight lock per monthly tick while preserving per-order optimistic locking on ad-hoc concurrent API requests. Scaling beyond ~2,000 accounts would require sharding clients across worker queues by `clientId` and moving covariance estimation to incremental updates. Docker Compose config is provided; live daemon verification was blocked locally because Docker Desktop's engine pipe was inactive.
+## 3. Multi-Agent Architecture
 
-## 8. AI Assistance Audit Log
-- **Tools Used:** Google Antigravity IDE agent and Gravitas engineering skill (`H:\YUBI\.agents\skills\gravitas`).
-- **Real Bugs Diagnosed & Fixed:**
-  1. *Pause State Machine Bug:* `SimulationService.pauseSimulation()` filtered `{ status: { $in: ['RUNNING', 'IDLE'] } }`, returning `null` when invoked after `stepOneMonth()` left the state `'PAUSED'`; caught by Vitest pause/resume test and fixed to `{ status: { $ne: 'COMPLETED' } }`.
-  2. *HTML5 Input Validation Bug:* `ClientDetails.tsx` used `min={100} step={500}` with default `50000`, silently blocking form submission in Playwright; fixed to `step={100}`.
-  3. *N+1 MongoDB Bottleneck:* Sequential per-trade DB roundtrips caused 24M tests to time out at 30s; resolved via shared `applyTradeToPortfolio` batch execution.
+1. **Client Profiling Agent (`clientProfilingAgent.ts`):** Validates mandate completeness, flags policy conflicts, verifies budget feasibility (`sum(caps) + minCash >= 1.0`), and maps `riskTolerance` to effective risk ceilings.
+2. **Market Analysis Agent (`marketAnalysisAgent.ts`):** Computes 1M/3M/6M returns, annualized volatility, Ledoit-Wolf shrinkage covariance matrices, and macroeconomic regime states.
+3. **Portfolio Manager Agent (`portfolioManagerAgent.ts`):** Evaluates drift/calendar/de-risk triggers and produces `SELL`-first then `BUY` proposals under `BASELINE` or `MVO` strategies using `decimal.js` (`precision: 28`).
+4. **Risk Management Agent (`riskManagementAgent.ts`):** Evaluates post-trade weights, HHI concentration, portfolio volatility (`sqrt(w^T Sigma w)`), and drawdown tolerances before compliance review.
+5. **Compliance Agent (`complianceAgent.ts`):** Executes 16 deterministic rules (`RULE_01`..`RULE_16`), issuing single-use `ComplianceApproval` records or logging `ComplianceViolationAttempt` records.
+6. **Execution Agent (`executionAgent.ts`):** Independently verifies unconsumed `APPROVED` tokens matching `proposalId`, `idempotencyKey`, `clientId`, and `policyVersion`, transitioning approvals atomically (`APPROVED` -> `CONSUMED`) with optimistic `version` locking on `PortfolioModel`.
+
+Detailed contracts and data flows are documented in [AGENT_DESIGN.md](./AGENT_DESIGN.md) and [ARCHITECTURE.md](./ARCHITECTURE.md).
+
+---
+
+## 4. Use Case / Client Scenarios
+
+VYSE models five canonical investor archetypes alongside 45 additional diverse client profiles (`CLI-001`..`CLI-050`):
+- **Conservative / Equity-Restricted (`CLI-001`, Eleanor Vance):** Capital preservation mandate, restricted equity categories, and a 15% minimum cash floor. Equity or cash-breach proposals are deterministically blocked (`ComplianceViolationAttempt`) and surfaced cleanly on Client Details and Compliance Centre without disrupting compliant accounts.
+- **Aggressive Growth (`CLI-002`):** High equity tolerance and higher drawdown ceiling seeking long-horizon capital growth across equity funds and large-cap equities.
+- **Balanced, Category-Restricted & High-Cash Reserve (`Client C..E` + `CLI-006`..`CLI-050`):** Diverse combinations spanning `$75k`–`$4.8M` initial capital, `THRESHOLD_3PCT`/`5PCT`, `MONTHLY`, and `QUARTERLY` rebalancing preferences.
+
+Additionally, the interactive **Ad-Hoc Compliance Gate Probe** in Client Details lets evaluators test violating vs. compliant proposals live against any client's policy.
+
+---
+
+## 5. Portfolio Allocation and Risk Management
+
+- **Baseline Strategy (`BASELINE`):** Strategic category allocation calibrated by `riskTolerance` and investment horizon, filtered to permitted eligible assets and projected onto client constraints.
+- **Exposure-Constrained Mean-Variance Optimizer (`MVO`):** Solves `max w^T mu - (lambda/2) w^T Sigma w` via 60-step projected gradient ascent with iterative water-filling projection enforcing box bounds (`0 <= w_i <= maxExposurePerAsset`), per-category ceilings, and minimum cash requirements plus a defensive regime cushion during `FALLING_EQUITIES` / `HIGH_VOLATILITY`.
+- **Financial Precision:** Monetary math (`ROUND_HALF_UP`) and share quantities (`ROUND_HALF_DOWN`) run through `decimal.js`; post-month audits verify cash balances to the cent and share holdings to 6 decimal places.
+
+See [SIMULATION_METHODOLOGY.md](./SIMULATION_METHODOLOGY.md).
+
+---
+
+## 6. Compliance Enforcement
+
+Core architectural invariants enforced in code and verified across automated tests:
+- `EXECUTED_COMPLIANCE_BREACHES = 0`
+- `UNSUITABLE_EXECUTED_TRADES = 0`
+
+Compliance enforcement covers restricted categories/assets, whitelist eligibility, exposure caps, cash floors, risk/liquidity suitability, minimum investment ticket sizes, policy validity, strict `clientId` isolation, overdraft/no-shorting checks, Risk gate dependency, and replay/idempotency protection. Rejected proposals are recorded as `ComplianceViolationAttempt` entries rather than silently dropped or executed. See [COMPLIANCE_RULES.md](./COMPLIANCE_RULES.md).
+
+---
+
+## 7. Simulation and Dataset
+
+- **Asset Universe:** 14 simulated instruments across 6 classes (`GOVERNMENT_BONDS`, `CORPORATE_BONDS`, `EQUITY_FUNDS`, `LARGE_CAP_EQUITIES`, `GOLD`, `CASH_LIQUID`), including 12 months (`M-11..M0`) of pre-simulation history.
+- **24-Month Macro Regimes:** Correlated returns driven by a 6×6 Cholesky factor (`CATEGORY_CHOLESKY`) across `NORMAL` (`M1–M5`, `M23–M24`), `RISING_RATES` (`M6–M9`), `FALLING_EQUITIES` (`M10–M13`), `HIGH_VOLATILITY` (`M14–M17`), and `MARKET_RECOVERY` (`M18–M22`).
+- **Adversarial Stress Cases:** `ADV-01`..`ADV-07` explicitly test restricted assets/categories, concentration breaches, insufficient cash, cash-floor violations, duplicate idempotency replay attacks, and drawdown shocks.
+- **Frontend Workspace:** Public landing page (`/`), JWT/cookie auth (`/login`, `/register`, `VYSE Demo`), and 11 light/dark/system-themed workspace views (`Manrope`, `IBM Plex Mono`, Recharts) for inspecting portfolios, agents, risk, compliance, and analytics.
+
+See [DATASET_DOCUMENTATION.md](./DATASET_DOCUMENTATION.md) and [DATA_DICTIONARY.md](./DATA_DICTIONARY.md).
+
+---
+
+## 8. Testing and Validation
+
+- **Vitest Automated Suite (`npm test`):** Verified **7/7 test files, 31/31 tests passing** covering `SeededRNG`/`decimal.js`/`fast-check` properties, 9 compliance-gate rules, all 7 adversarial scenarios + deterministic SHA-256 dataset verification, execution concurrency/idempotency/isolation, JWT authentication + cross-user `403` isolation, Supertest API integration, and full 50-client × 24-month accounting reconciliation + pause/resume state transitions.
+- **Playwright E2E (`npm run test:e2e`):** Verified **1/1 browser E2E test passing** against the built production app, covering landing page branding/title, auth redirects, `/register`, `VYSE Demo` login & `HttpOnly` cookie session handling, workspace navigation, blocked compliance probe, light/dark theme persistence, responsive viewports, and zero console/page errors.
+- **Typecheck & Build:** `npm run typecheck` and `npm run build` exited `0`.
+
+See [TESTING.md](./TESTING.md).
+
+---
+
+## 9. Results and Performance Metrics
+
+- **Deterministic Dataset Checksum (Verified Run, Seed `20260401`):** `14a3d5cc5d20af4255f7a679f8f3a145698046b88b945a287b7da567bf6c2f96` (`50` clients, `14` assets, `7` adversarial compliance cases).
+- **Historical Reference Simulation & Benchmark (Pre-Cleanup Baseline, Seed `20260401`, Windows 11, `MongoMemoryServer`):**
+  - 24M `sim:run` (`MVO`): `$40,206,000.00` initial -> `$48,426,355.59` final (`+20.45%` total return, `9.75%` CAGR, Sharpe `0.954`, MaxDD `3.88%`, `4,157` compliance checks, `4,082` executed trades, `75` blocked violation attempts, `0` executed compliance breaches, `0` unsuitable trades).
+  - 24M `sim:benchmark`: `18,840.52 ms` total (`784.92 ms/month` avg, `15.70 ms/client`, p50 `711 ms`, p95 `1,305 ms`, `63.7 client-months/s`); `BASELINE` (`+24.53%`, Sharpe `0.967`) vs. `MVO` (`+21.27%`, Vol `6.07%`, MaxDD `-3.66%`, Sharpe `1.009`).
+
+*(Run `npm run sim:run` and `npm run sim:benchmark` locally to regenerate fresh environment-specific timings.)*
+
+---
+
+## 10. Technical Trade-offs, Limitations & Notable Fixes
+
+- **Batching vs. Granular Locking:** Batching monthly `ExecutionAgent` persistence (`bulkWrite`/`insertMany`) reduced 24-month simulation runtime while holding a single-flight simulation tick lock, preserving per-order optimistic locking on ad-hoc concurrent API probes. Scaling beyond ~2,000 clients would benefit from partitioning client ticks across worker queues.
+- **Backward-Compatible Rebrand Trade-offs:** Retained `pp_access` and `pp_refresh` cookie identifiers, added `portfopilot_theme` -> `vyse_theme` fallback migration, and broadened `USR-DEMO-001` lookup (`email` or `userId`) to avoid duplicate-key collisions on existing databases.
+- **Docker Local Verification Constraint:** [docker-compose.yml](./docker-compose.yml) and [Dockerfile](./Dockerfile) are configured for VYSE, though local `docker compose up --build` could not be executed because the Docker Desktop daemon pipe was inactive on the host environment.
+- **Engineering Bugs Resolved During Development:** Fixed `pauseSimulation()` state filter after `stepOneMonth()` (`status: { $ne: 'COMPLETED' }`), aligned HTML5 `step={100}` validation in Client Details compliance probe inputs, updated strict Playwright locators for `VYSE Demo`, and removed N+1 per-trade DB roundtrips in batch execution.

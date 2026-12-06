@@ -72,7 +72,7 @@ export const PerformanceAnalytics: React.FC = () => {
       {/* Benchmark + Allocation History Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card className="p-5">
-          <h2 className="text-[18px] font-bold mb-1">PortfoPilot vs. Simulated 60/40 Benchmark (%)</h2>
+          <h2 className="text-[18px] font-bold mb-1">VYSE vs. Simulated 60/40 Benchmark (%)</h2>
           <p className="text-[13px] mb-4" style={{ color: 'var(--text-secondary)' }}>
             Cumulative return across all 50 accounts compared with a passive 60% equity / 40% bond index
           </p>
@@ -91,7 +91,7 @@ export const PerformanceAnalytics: React.FC = () => {
                   }}
                 />
                 <Legend wrapperStyle={{ fontSize: '13px' }} />
-                <Line type="monotone" dataKey="portfoPilotReturnPct" name="PortfoPilot (50 Clients)" stroke={chartPalette.success} strokeWidth={2.5} dot={false} />
+                <Line type="monotone" dataKey="vyseReturnPct" name="VYSE (50 Clients)" stroke={chartPalette.success} strokeWidth={2.5} dot={false} />
                 <Line type="monotone" dataKey="benchmark6040ReturnPct" name="60/40 Benchmark" stroke={chartPalette.secondary} strokeDasharray="4 4" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>

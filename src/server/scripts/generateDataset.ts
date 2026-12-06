@@ -13,7 +13,7 @@ function main() {
   const outPath = path.join(outDir, `synthetic-dataset.seed-${seed}.json`);
   fs.writeFileSync(outPath, JSON.stringify(bundle, null, 2), 'utf-8');
 
-  console.log('=== PORTFOPILOT SYNTHETIC DATASET GENERATED ===');
+  console.log('=== VYSE SYNTHETIC DATASET GENERATED ===');
   console.log(`Output File: ${outPath}`);
   console.log(`Seed:        ${bundle.metadata.seed}`);
   console.log(`Provenance:  ${bundle.metadata.dataProvenance}`);

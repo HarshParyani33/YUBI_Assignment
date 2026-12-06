@@ -1,4 +1,4 @@
-# Simulation & Quantitative Methodology — PortfoPilot
+# Simulation & Quantitative Methodology — VYSE
 
 > **Disclaimer:** All prices, returns, volatilities, and scenarios are synthetic outputs of a seeded simulation engine and do not use live financial feeds or constitute investment advice.
 

@@ -1,12 +1,12 @@
 services:
   mongo:
     image: mongo:7
-    container_name: portfopilot-mongo
+    container_name: vyse-mongo
     restart: unless-stopped
     ports:
       - "27017:27017"
     volumes:
-      - portfopilot_mongo_data:/data/db
+      - vyse_mongo_data:/data/db
     healthcheck:
       test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
       interval: 5s
@@ -17,7 +17,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: portfopilot-app
+    container_name: vyse-app
     restart: unless-stopped
     depends_on:
       mongo:
@@ -27,16 +27,16 @@ services:
     environment:
       NODE_ENV: production
       PORT: 4000
-      MONGODB_URI: mongodb://mongo:27017/portfopilot
+      MONGODB_URI: mongodb://mongo:27017/vyse
       SIMULATION_SEED: "20260401"
       RISK_FREE_RATE_ANNUAL: "0.04"
       DEFAULT_STRATEGY: MVO
       USE_MEMORY_DB_FALLBACK: "false"
       CORS_ORIGIN: http://localhost:4000
-      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-portfopilot_docker_access_secret_2026_min32}
-      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-portfopilot_docker_refresh_secret_2026_min32}
-      DEMO_USER_EMAIL: demo@portfopilot.app
-      DEMO_USER_PASSWORD: PortfoPilot@Demo2026
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-vyse_docker_access_secret_2026_min32}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-vyse_docker_refresh_secret_2026_min32}
+      DEMO_USER_EMAIL: demo@vyse.app
+      DEMO_USER_PASSWORD: VYSE@Demo2026
 
 volumes:
-  portfopilot_mongo_data:
+  vyse_mongo_data:

@@ -131,7 +131,7 @@ export const Layout: React.FC<{
               <Activity className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-[15px] font-bold tracking-tight">PortfoPilot</div>
+              <div className="text-[15px] font-bold tracking-tight">VYSE</div>
               <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
                 Institutional MAS
               </div>
@@ -276,7 +276,7 @@ export const Layout: React.FC<{
                 <span className="hidden sm:inline max-w-[140px] truncate">
                   {user?.fullName ?? 'Account'}
                 </span>
-                {user?.role === 'DEMO' && <Badge tone="info">Demo</Badge>}
+                {user?.role === 'DEMO' && <Badge tone="info">VYSE Demo</Badge>}
                 <ChevronDown className="w-3.5 h-3.5" />
               </button>
 

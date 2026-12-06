@@ -16,7 +16,7 @@ export default defineConfig({
     env: {
       NODE_ENV: 'production',
       PORT: '4050',
-      MONGODB_URI: 'mongodb://127.0.0.1:29998/portfopilot_e2e',
+      MONGODB_URI: 'mongodb://127.0.0.1:29998/vyse_e2e',
       USE_MEMORY_DB_FALLBACK: 'true',
       SIMULATION_SEED: '20260401',
     },

@@ -21,7 +21,7 @@ async function main() {
   const state = await simulationService.getState();
   const analytics = await analyticsService.getPlatformAnalytics();
 
-  console.log('=== PORTFOPILOT 24-MONTH SIMULATION COMPLETE ===');
+  console.log('=== VYSE 24-MONTH SIMULATION COMPLETE ===');
   console.log(`Clients Simulated: 50 | Months Completed: ${summaries.length}`);
   console.log(`Total Elapsed Time: ${elapsedMs.toFixed(1)} ms`);
   console.log(`Initial AUM: $${analytics.summary.initialAum}`);
